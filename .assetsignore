@@ -1,0 +1,8 @@
+# Files Cloudflare should not publish on the website
+.git
+.claude
+.wrangler
+tailwind
+node_modules
+wrangler.jsonc
+.gitignore
