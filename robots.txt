@@ -1,5 +1,5 @@
-# robots.txt — https://www.yusalfino.com
-# Christofer Yusalfino — Performance Marketing Portfolio
+# robots.txt: https://www.yusalfino.com
+# Christofer Yusalfino: Performance Marketing Portfolio
 
 # --- Search engines ---
 User-agent: Googlebot
