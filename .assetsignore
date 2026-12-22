@@ -6,3 +6,5 @@ tailwind
 node_modules
 wrangler.jsonc
 .gitignore
+# Original photo, not used on any page
+Photo_ChristoferYusalfino.png
