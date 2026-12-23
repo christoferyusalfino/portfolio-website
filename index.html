@@ -128,810 +128,317 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/site.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    html { scroll-behavior: smooth; }
-    body { background-color: #FFFFFF; font-family: 'Inter', sans-serif; }
-    .stat-card:hover { transform: translateY(-2px); transition: transform 0.2s; }
-    .result-card:hover { box-shadow: 0 8px 30px rgba(14,30,37,0.08); transition: box-shadow 0.2s; }
-    .blob {
-      position: absolute;
-      border-radius: 999px;
-      filter: blur(80px);
-      opacity: 0.55;
-      z-index: 0;
-    }
-    .hero-dark { background-color: #0E1E25; }
-  </style>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <meta name="theme-color" content="#0A1114" />
 </head>
-<body class="text-dark">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand display" href="/" aria-label="Christofer Yusalfino, home"><img src="/cy-logo-mark-teal-192px.png" alt="" width="36" height="36" />Christofer Yusalfino</a>
+      <button id="menu-button" class="menu-btn btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="nav-links" aria-label="Main">
+        <a href="#case-studies">Work</a>
+        <a href="#results">Results</a>
+        <a href="#about">Background</a>
+        <a href="#skills">Skills</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="https://wa.me/6282242509944?text=Hi%20Chris!%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20potential%20collaboration" target="_blank" rel="noopener noreferrer">Let's talk</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Navbar -->
-  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 hero-dark">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" aria-label="Christofer Yusalfino" class="flex items-center gap-3 group">
-        <img src="/cy-logo-mark-teal-192px.png" alt="CY Logo" width="40" height="40" class="rounded-full" />
-        <span class="font-bold text-base tracking-tight text-white group-hover:opacity-80 transition-opacity">Christofer Yusalfino</span>
-      </a>
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#about" class="text-sm font-medium text-white/70 hover:text-white transition-colors">About</a>
-        <a href="/case-studies/" class="text-sm font-medium text-white/70 hover:text-white transition-colors">Case Studies</a>
-        <a href="#results" class="text-sm font-medium text-white/70 hover:text-white transition-colors">Results</a>
-        <a href="#experience" class="text-sm font-medium text-white/70 hover:text-white transition-colors">Experience</a>
-        <a href="https://wa.me/6282242509944?text=Hi%20Chris!%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20potential%20collaboration" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold px-5 py-2.5 rounded-full text-dark transition-opacity hover:opacity-80" style="background-color:#00C7B7;">
-          Let's Talk
-        </a>
-      </div>
-      <!-- Mobile menu button -->
-      <button id="menu-button" type="button" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-1 text-white">
-        <svg id="menu-icon" aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+  <main id="main">
+  <section class="hero" aria-label="Introduction">
+    <div class="stage">
+      <div class="wrap">
+        <svg class="hero-word" viewBox="0 0 1000 250" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#00C7B7" /><stop offset="1" stop-color="#00C7B7" stop-opacity=".12" /></linearGradient></defs>
+          <text x="-4" y="124" transform="scale(1 2)" textLength="1008" lengthAdjust="spacingAndGlyphs" fill="url(#fade)" style="font:850 180px Archivo,sans-serif;font-stretch:62%">PERFORMANCE</text>
         </svg>
-      </button>
-    </div>
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 border-t border-white/10 pt-4 flex flex-col gap-3">
-      <a href="#about" onclick="toggleMenu()" class="text-sm font-medium text-white/80">About</a>
-      <a href="/case-studies/" class="text-sm font-medium text-white/80">Case Studies</a>
-      <a href="#results" onclick="toggleMenu()" class="text-sm font-medium text-white/80">Results</a>
-      <a href="#experience" onclick="toggleMenu()" class="text-sm font-medium text-white/80">Experience</a>
-      <a href="#skills" onclick="toggleMenu()" class="text-sm font-medium text-white/80">Skills</a>
-      <a href="#contact" onclick="toggleMenu()" class="text-sm font-medium text-white/80">Contact</a>
-    </div>
-  </nav>
-
-  <main>
-  <!-- Hero -->
-  <section class="pt-32 pb-24 px-6 relative overflow-hidden hero-dark">
-    <div class="blob" style="width:420px; height:420px; top:-100px; right:-80px; background:#00C7B7;"></div>
-    <div class="blob" style="width:380px; height:380px; bottom:-160px; left:-100px; background:#FF6B4A;"></div>
-    <div class="max-w-6xl mx-auto relative z-10">
-      <div class="max-w-3xl">
-        <p class="text-sm font-semibold uppercase tracking-widest mb-6" style="color:#00C7B7;">
-          Jakarta, moving to Melbourne in January 2027
-        </p>
-        <h1 class="text-5xl md:text-7xl font-black leading-none mb-6 tracking-tight text-white">
-          Performance <br>Marketing Manager <br>
-          <span style="color:#00C7B7;">moving to Melbourne.</span>
-        </h1>
-        <p class="text-xl md:text-2xl text-white/60 mb-10 max-w-2xl leading-relaxed">
-          I'm a paid media manager with <strong class="text-white">6+ years running Meta, TikTok
-          and Google Ads</strong> at agencies. My campaigns have reached up to
-          <strong class="text-white">6.2x ROAS</strong> and cut cost per lead by
-          <strong class="text-white">97%</strong>. I'm moving to Melbourne, Australia, in January 2027 and looking for part-time remote work.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="/case-studies/" class="px-8 py-4 rounded-full font-semibold text-dark text-lg transition-opacity hover:opacity-80" style="background-color:#00C7B7;">
-            Read Case Studies →
-          </a>
-          <a href="#contact" class="px-8 py-4 rounded-full font-semibold text-lg text-white border-2 border-white/20 hover:border-white/40 transition-colors">
-            Let's Work Together
-          </a>
+      </div>
+      <figure class="portrait">
+        <!-- Placeholder until the new photo arrives. Do not publish. -->
+        <svg viewBox="0 0 400 500" role="img" aria-label="Placeholder for a new waist-up photo">
+          <path d="M200 52c46 0 74 34 74 84 0 32-11 62-30 80v26c0 12 8 20 22 24l54 17c34 11 52 34 56 70l14 147H10l14-147c4-36 22-59 56-70l54-17c14-4 22-12 22-24v-26c-19-18-30-48-30-80 0-50 28-84 74-84Z" fill="#1a2a30" stroke="#3a4f56" stroke-width="2" />
+          <text x="200" y="340" text-anchor="middle" fill="#EEF4F3" style="font:600 20px Archivo,sans-serif">Your new photo</text>
+          <text x="200" y="366" text-anchor="middle" fill="#A3B3B6" style="font:400 16px Archivo,sans-serif">waist-up, background removed</text>
+        </svg>
+      </figure>
+      <div class="scene on">
+        <div class="wrap">
+          <div class="scene-text">
+            <p class="scene-hello">Hi, I'm</p>
+            <h1><span class="scene-title display" style="display:block">Christofer Yusalfino</span>
+            <span class="scene-role" style="display:block">Performance marketing manager moving to Melbourne</span></h1>
+            <p>I run paid media on Meta, TikTok and Google Ads. I'm in Jakarta until January 2027 and open to part-time remote work.</p>
+          </div>
+          <p class="scene-stat"><b class="display">6+</b><span>years in paid media</span></p>
         </div>
       </div>
-
-      <!-- Headline Stats -->
-      <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px rounded-2xl overflow-hidden" style="background-color: rgba(255,255,255,0.1);">
-        <div class="p-8 stat-card" style="background-color:#15303A;">
-          <div class="text-4xl md:text-5xl font-black mb-2" style="color:#00C7B7;">6.18x</div>
-          <div class="text-sm text-white/50 leading-tight">ROAS on Meta CPAS, Shopee</div>
+      <div class="scene">
+        <div class="wrap">
+          <div class="scene-text">
+            <h2 class="scene-title display">More leads, less spend</h2>
+            <p class="scene-role">Newsletter leads for a beauty brand</p>
+            <p>Cost per lead went from $40 to under $1 within a year. The next year, leads passed 670,000 while spend fell 38%.</p>
+          </div>
+          <p class="scene-stat"><b class="display">97%</b><span>lower cost per lead</span></p>
         </div>
-        <div class="p-8 stat-card" style="background-color:#15303A;">
-          <div class="text-4xl md:text-5xl font-black mb-2" style="color:#00C7B7;">280K+</div>
-          <div class="text-sm text-white/50 leading-tight">First-Party Data Generated</div>
-        </div>
-        <div class="p-8 stat-card" style="background-color:#15303A;">
-          <div class="text-4xl md:text-5xl font-black mb-2" style="color:#00C7B7;">$0.49</div>
-          <div class="text-sm text-white/50 leading-tight">Cost per WhatsApp Lead</div>
-        </div>
-        <div class="p-8 stat-card" style="background-color:#15303A;">
-          <div class="text-4xl md:text-5xl font-black mb-2" style="color:#00C7B7;">64%</div>
-          <div class="text-sm text-white/50 leading-tight">Below Market Benchmark CPA</div>
+      </div>
+      <div class="scene">
+        <div class="wrap">
+          <div class="scene-text">
+            <h2 class="scene-title display">Part of an award win</h2>
+            <p class="scene-role">Festive campaign for a telecom brand</p>
+            <p>I led the media team. The campaign won The Big Bang category at the YouTube Works Awards Indonesia 2026.</p>
+          </div>
+          <p class="scene-stat"><b class="display">59%</b><span>view-through rate, against a 34.3% telco benchmark</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="py-20 px-6" style="background-color: rgba(255,255,255,0.4);">
-    <div class="max-w-6xl mx-auto">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
+  <section class="work" id="case-studies">
+    <div class="wrap work-stage">
+      <div class="work-intro">
+        <h2 class="h-section display">Selected work</h2>
+        <p class="muted">Six campaigns: what was in the way, what I decided, and what made the difference.</p>
+        <ol class="work-list">
+          <li><button type="button"><span class="num display">01</span>Streaming app installs</button></li>
+          <li><button type="button"><span class="num display">02</span>Hajj roaming campaign</button></li>
+          <li><button type="button"><span class="num display">03</span>Award-winning festive campaign</button></li>
+          <li><button type="button"><span class="num display">04</span>TikTok Shop GMV Max</button></li>
+          <li><button type="button"><span class="num display">05</span>Cost per lead, cut 97%</button></li>
+          <li><button type="button"><span class="num display">06</span>Meta CPAS on Shopee</button></li>
+        </ol>
+      </div>
+      <div class="work-items">
+        <article class="work-item on">
+          <figure class="viz">
+            <div class="viz-head"><b class="viz-num display">~$0.03</b><p>per app install during 2026's biggest football tournament</p></div>
+            <div class="viz-plot">
+              <div><p class="bar-label"><span>Usual cost, outside the tournament</span><b>About 4x</b></p><div class="bar" style="--v:100"></div></div>
+              <div><p class="bar-label"><span>During the tournament</span><b>1x</b></p><div class="bar hi" style="--v:25"></div></div>
+            </div>
+            <figcaption class="viz-note">600K+ installs and 500K+ new subscribers. Relative cost, rounded. High tournament demand helped.</figcaption>
+          </figure>
+          <div class="work-foot"><span class="num display" aria-hidden="true">01</span><h3>Streaming app installs</h3><a class="btn" href="/case-studies/streaming-app-install-campaign" aria-label="Read the streaming app case study">Read the case study</a></div>
+        </article>
+
+        <article class="work-item">
+          <figure class="viz">
+            <div class="viz-head"><b class="viz-num display">11–13%</b><p>lower cost per purchase on a roaming product for Hajj pilgrims</p></div>
+            <div class="viz-plot">
+              <div class="lines" role="img" aria-label="Illustration: after about a week the Meta sales budget moves to Google App campaigns">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M36 0V100" stroke="#61757B" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" />
+                  <path d="M0 58H31C36 58 36 100 41 100" fill="none" stroke="#A3B3B6" stroke-width="3" vector-effect="non-scaling-stroke" />
+                  <path d="M0 78H31C38 78 38 24 45 24H100" fill="none" stroke="#00C7B7" stroke-width="4" vector-effect="non-scaling-stroke" />
+                </svg>
+                <span style="left:0;bottom:46%">Meta sales</span><span style="right:0;bottom:80%">Google App campaigns</span>
+              </div>
+              <div class="lines-axis"><span>Launch</span><span>About 1 week</span><span>End of campaign</span></div>
+            </div>
+            <figcaption class="viz-note">Illustration of the budget move, not real budget figures. The result is from internal reporting and finished above target.</figcaption>
+          </figure>
+          <div class="work-foot"><span class="num display" aria-hidden="true">02</span><h3>Hajj roaming campaign</h3><a class="btn" href="/case-studies/telecom-roaming-app-campaign" aria-label="Read the Hajj roaming case study">Read the case study</a></div>
+        </article>
+
+        <article class="work-item">
+          <figure class="viz">
+            <div class="viz-head"><b class="viz-num display">59%</b><p>view-through rate on YouTube, in the most crowded ad season of the year</p></div>
+            <div class="viz-plot">
+              <div><p class="bar-label"><span>This campaign</span><b>59%</b></p><div class="bar hi" style="--v:59"></div></div>
+              <div><p class="bar-label"><span>Telco benchmark</span><b>34.3%</b></p><div class="bar" style="--v:34.3"></div></div>
+            </div>
+            <figcaption class="viz-note">Winner, The Big Bang category, YouTube Works Awards Indonesia 2026. Skippable in-stream ads. Full width would be 100%.</figcaption>
+          </figure>
+          <div class="work-foot"><span class="num display" aria-hidden="true">03</span><h3>Award-winning festive campaign</h3><a class="btn" href="/case-studies/telecom-festive-awareness-campaign" aria-label="Read the festive campaign case study">Read the case study</a></div>
+        </article>
+
+        <article class="work-item">
+          <figure class="viz">
+            <div class="viz-head"><b class="viz-num display">7.0x</b><p>return on ad spend in the best month, against a 4.0x target</p></div>
+            <div class="viz-plot">
+              <p>10 months in a row on target</p>
+              <div class="months" role="img" aria-label="Ten consecutive months at or above the 4.0x target"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i></div>
+            </div>
+            <figcaption class="viz-note">Each block is one month at or above 4.0x. Some months outside this run missed the target.</figcaption>
+          </figure>
+          <div class="work-foot"><span class="num display" aria-hidden="true">04</span><h3>TikTok Shop GMV Max</h3><a class="btn" href="/case-studies/tiktok-shop-gmv-max" aria-label="Read the TikTok Shop GMV Max case study">Read the case study</a></div>
+        </article>
+
+        <article class="work-item">
+          <figure class="viz">
+            <div class="viz-head"><b class="viz-num display">Under $1</b><p>per newsletter lead for a beauty brand, down from $40</p></div>
+            <div class="viz-plot">
+              <div class="cols">
+                <div><div class="col-area"><b>$40</b><div class="col" style="--v:100"></div></div><p>Before</p></div>
+                <div><div class="col-area"><b>Under $1</b><div class="col hi" style="--v:2.5"></div></div><p>Within a year</p></div>
+              </div>
+            </div>
+            <figcaption class="viz-note">Drawn to scale. In 2024, leads grew to 670,000+ while marketing spend dropped 38%.</figcaption>
+          </figure>
+          <div class="work-foot"><span class="num display" aria-hidden="true">05</span><h3>Cost per lead, cut 97%</h3><a class="btn" href="/case-studies/cost-per-lead-reduction" aria-label="Read the cost per lead case study">Read the case study</a></div>
+        </article>
+
+        <article class="work-item">
+          <figure class="viz">
+            <div class="viz-head"><b class="viz-num display">6.18x</b><p>return on ad spend from Meta Collaborative Ads on Shopee</p></div>
+            <div class="viz-plot">
+              <div class="scale" role="img" aria-label="6.18x return on ad spend, compared with a category benchmark of 2x to 3x">
+                <p class="bar-label"><span>This campaign</span><b>6.18x</b></p><div class="bar hi" style="--v:88.29"></div>
+                <p class="bar-label"><span>Category benchmark</span><b>2–3x</b></p><div class="bar range"></div>
+                <div class="ticks"><span>0x</span><span>1x</span><span>2x</span><span>3x</span><span>4x</span><span>5x</span><span>6x</span><span>7x</span></div>
+              </div>
+            </div>
+            <figcaption class="viz-note">41,000+ marketplace sales at $0.70 each, February to April 2024.</figcaption>
+          </figure>
+          <div class="work-foot"><span class="num display" aria-hidden="true">06</span><h3>Meta CPAS on Shopee</h3><a class="btn" href="/case-studies/meta-cpas-shopee-roas" aria-label="Read the Meta CPAS case study">Read the case study</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="results">
+    <div class="wrap">
+      <h2 class="chapter-title display">More results</h2>
+      <div class="split">
+        <p class="lede muted">Four smaller campaigns from my time at Omnicom Media and WPP Media. Each one has its own numbers and the choices behind them.</p>
         <div>
-          <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">Introduction</p>
-          <h2 class="text-4xl md:text-5xl font-black mb-6 leading-tight">
-            I explore the world through measurable value.
-          </h2>
-          <div class="space-y-4 text-black/70 text-lg leading-relaxed">
-            <p>
-              I helped generate <strong class="text-black">280K+ high-intent retail leads</strong>
-              for a personal care brand, at under <strong class="text-black">$1 per lead</strong>.
-            </p>
-            <p>
-              I've spent my career in agencies running <strong class="text-black">Meta, TikTok
-              and Google Ads</strong> hands-on. I plan the strategy, run the campaigns across the full funnel,
-              and use the data to decide what to change next.
-            </p>
-            <p>
-              Early in my journey as a <strong class="text-black">Sales Development Representative</strong>,
-              backed by 6+ years of experience in digital marketing, client prospecting,
-              and client servicing.
-            </p>
+          <div class="tabs" role="tablist" aria-label="More results" hidden>
+            <button type="button" role="tab" id="t1" aria-controls="p1">WhatsApp leads</button>
+            <button type="button" role="tab" id="t2" aria-controls="p2">Ramadan sampling</button>
+            <button type="button" role="tab" id="t3" aria-controls="p3">YouTube launch</button>
+            <button type="button" role="tab" id="t4" aria-controls="p4">Serum on Tokopedia</button>
           </div>
-        </div>
-        <div class="rounded-2xl overflow-hidden bg-black/5 aspect-video flex items-center justify-center">
-          <div class="text-center p-8">
-            <div class="w-40 h-40 rounded-full mx-auto mb-4 overflow-hidden border-4 border-white shadow-lg">
-              <picture>
-                <source srcset="/photo-christofer-400.webp" type="image/webp" />
-                <img src="/photo-christofer-400.jpg"
-                     alt="Christofer Yusalfino, performance marketing manager moving to Melbourne"
-                     width="400" height="400" loading="lazy" decoding="async"
-                     class="w-full h-full object-cover object-top" />
-              </picture>
-            </div>
-            <p class="font-bold text-lg">Christofer Yusalfino</p>
-            <p class="text-black/60 text-sm">Performance Marketer · Moving to Melbourne</p>
-            <div class="mt-4 flex justify-center gap-3 flex-wrap">
-              <span class="px-3 py-1 rounded-full text-xs font-medium bg-black/10">Meta Ads</span>
-              <span class="px-3 py-1 rounded-full text-xs font-medium bg-black/10">TikTok Ads</span>
-              <span class="px-3 py-1 rounded-full text-xs font-medium bg-black/10">Google Ads</span>
-            </div>
+          <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">
+            <h3>Chat-to-WhatsApp lead generation</h3>
+            <p class="when">Meta Ads, beauty and personal care, January to February 2025</p>
+            <dl class="facts"><div><dt>per conversation, against a $1.36 benchmark</dt><dd class="display">$0.49</dd></div><div><dt>WhatsApp conversations</dt><dd class="display">14,128</dd></div><div><dt>lower than the market benchmark</dt><dd class="display">64%</dd></div></dl>
+            <ul class="dots"><li>Kept audiences at a size we could reach effectively</li><li>Wrote different creative for each audience segment</li><li>Added ready-made opening messages to make starting a chat easier</li></ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0">
+            <h3>Micellar water at mosques</h3>
+            <p class="when">Organic social, Ramadan 2023</p>
+            <dl class="facts"><div><dt>organic impressions</dt><dd class="display">2.5M+</dd></div><div><dt>content shares</dt><dd class="display">1,000+</dd></div><div><dt>organic Instagram posts</dt><dd class="display">7</dd></div></dl>
+            <ul class="dots"><li>Placed dispensers in five mosques and four musholla across Greater Jakarta</li><li>Let people try the product on the spot</li><li>Tied the brand message to Ramadan</li></ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0">
+            <h3>Shampoo colour launch on YouTube</h3>
+            <p class="when">Men's care, March 2021</p>
+            <dl class="facts"><div><dt>lower cost per view than competing celebrity options</dt><dd class="display">50%</dd></div><div><dt>views in two weeks</dt><dd class="display">485K</dd></div><div><dt>the engagement rate target</dt><dd class="display">2x</dd></div></dl>
+            <ul class="dots"><li>Used YouTube data to find a YouTuber who suited the brand ambassador</li><li>Chose a match that gave the conversation a natural angle</li><li>Handled the talent deal and paperwork from start to finish</li></ul>
+          </div>
+          <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0">
+            <h3>Turbo Super Serum, #2 on Tokopedia</h3>
+            <p class="when">Performance and e-commerce, August 2022</p>
+            <dl class="facts"><div><dt>best-selling serum on Tokopedia</dt><dd class="display">#2</dd></div><div><dt>higher click-through rate</dt><dd class="display">2x</dd></div><div><dt>lower cost per click on Search</dt><dd class="display">23%</dd></div></dl>
+            <ul class="dots"><li>Used first-party data and lookalike remarketing in Meta Ads</li><li>Chose more relevant targeting for YouTube TrueView, which lifted view-through rate by 40%</li><li>Used men's affinity keywords in Google Search</li></ul>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Results -->
-  <section id="results" class="py-20 px-6">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">Campaign Results</p>
-      <h2 class="text-4xl md:text-5xl font-black mb-4 leading-tight">Paid media results from real campaigns</h2>
-      <p class="text-black/60 text-lg mb-14 max-w-xl">
-        Every result below is backed by actual campaign data from agency work at Omnicom Media and WPP Media.
-        Three of them are broken down in full in the <a href="/case-studies/" class="font-semibold underline decoration-2 underline-offset-2" style="color:#00786E;">case studies</a>.
-      </p>
-
-      <div class="grid md:grid-cols-2 gap-6">
-
-        <!-- Result 1 -->
-        <div class="result-card rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Meta Ads · Beauty & Personal Care</span>
-          <h3 class="text-2xl font-black mt-4 mb-1">META CPAS at Shopee</h3>
-          <p class="text-xs text-black/60 mb-4 font-medium">Feb – Apr 2024</p>
-          <p class="text-black/60 text-sm leading-relaxed mb-6">
-            Drove massive e-commerce sales on Shopee by retargeting past buyers with tailored creative per audience segment, featuring attractive discounts that pushed conversions.
-          </p>
-          <div class="grid grid-cols-3 gap-3 mb-6">
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">6.18x</div>
-              <div class="text-xs text-black/60 mt-1">Return on Ad Spend</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">&gt;41K</div>
-              <div class="text-xs text-black/60 mt-1">Marketplace Sales</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">$0.70</div>
-              <div class="text-xs text-black/60 mt-1">Cost per Acquisition</div>
-            </div>
-          </div>
-          <div class="border-t border-black/5 pt-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-black/60 mb-2">How it was achieved</p>
-            <ul class="space-y-1">
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Retargeted past buyers within 60-day window</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Tailored creative messaging per audience segment</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> A/B tested product images featuring visible discount amounts</li>
-            </ul>
-            <a href="/case-studies/meta-cpas-shopee-roas" class="inline-block mt-4 text-sm font-semibold hover:underline" style="color:#00786E;">Read the Meta CPAS case study →</a>
-          </div>
+  <section class="chapter" id="about">
+    <div class="wrap">
+      <div class="split" style="margin-top:0">
+        <h2 class="h-section display">Six years inside agencies</h2>
+        <p class="lede">I plan the strategy, run the campaigns across the full funnel, and use the data to decide what to change next. I've done that hands-on in Meta, TikTok and Google Ads.</p>
+      </div>
+      <div class="rows" id="experience">
+        <div class="row">
+          <div><h3 class="display">Digital Manager</h3><p>Omnicom Media, Jakarta<br />Feb 2026 – Oct 2026</p></div>
+          <div><p class="row-lead">Led digital strategy for a B2C telecom brand, with a team of three to four planners.</p>
+          <ul class="dots"><li>600K+ app installs and 500K+ new subscribers during one football tournament</li><li>Cost per customer acquisition down 12% against 2025</li><li>Helped the client win The Big Bang category at the YouTube Works Awards Indonesia 2026</li></ul></div>
         </div>
-
-        <!-- Result 2 -->
-        <div class="result-card rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Meta Ads · Beauty & Personal Care</span>
-          <h3 class="text-2xl font-black mt-4 mb-1">Chat-to-WhatsApp Lead Generation</h3>
-          <p class="text-xs text-black/60 mb-4 font-medium">Jan – Feb 2025</p>
-          <p class="text-black/60 text-sm leading-relaxed mb-6">
-            Exceeded Meta's historical market benchmark by 64% through optimal audience sizing and contextual creative that drove high-quality WhatsApp conversations.
-          </p>
-          <div class="grid grid-cols-3 gap-3 mb-6">
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">14,128</div>
-              <div class="text-xs text-black/60 mt-1">Chat to WhatsApp</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">$0.49</div>
-              <div class="text-xs text-black/60 mt-1">Cost per conversation vs $1.36 benchmark</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">64%</div>
-              <div class="text-xs text-black/60 mt-1">Lower than Market</div>
-            </div>
-          </div>
-          <div class="border-t border-black/5 pt-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-black/60 mb-2">How it was achieved</p>
-            <ul class="space-y-1">
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Maintained optimal audience size for effective reach</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Tailored creative messaging per audience segment</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Provided engaging auto-text options to improve interaction rates</li>
-            </ul>
-          </div>
+        <div class="row">
+          <div><h3 class="display">Senior Digital Planner</h3><p>Omnicom Media, Jakarta<br />Jan 2023 – Oct 2025</p></div>
+          <div><p class="row-lead">Managed over $2.5M a year in digital media for a beauty and personal care brand.</p>
+          <ul class="dots"><li>Cost per lead from $40 to under $1, then 670K+ leads on 38% less spend</li><li>6.18x return on ad spend with Meta Collaborative Ads</li><li>Worked on five new business pitches, from investment apps to baby care</li></ul></div>
         </div>
-
-        <!-- Result 3 -->
-        <div class="result-card rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Google Ads · Performance Max</span>
-          <h3 class="text-2xl font-black mt-4 mb-1">Performance Max, Festive Season</h3>
-          <p class="text-xs text-black/60 mb-4 font-medium">Apr – Jun 2023</p>
-          <p class="text-black/60 text-sm leading-relaxed mb-6">
-            Leveraged all Google inventory (display, search, video) with beauty in-market targeting to maximize touchpoints, achieving 79% below benchmark cost per lead.
-          </p>
-          <div class="grid grid-cols-3 gap-3 mb-6">
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">2.39%</div>
-              <div class="text-xs text-black/60 mt-1">Click-Through Rate</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">&gt;6K</div>
-              <div class="text-xs text-black/60 mt-1">Newsletter Subscribers</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">$0.45</div>
-              <div class="text-xs text-black/60 mt-1">CPL vs $2.11 benchmark</div>
-            </div>
-          </div>
-          <div class="border-t border-black/5 pt-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-black/60 mb-2">How it was achieved</p>
-            <ul class="space-y-1">
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Targeted in-market audience with beauty & skincare purchase intent</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Utilized all Google inventory: display, search, and video</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Engaging headline copy to boost CTR and reduce CPL</li>
-            </ul>
-            <a href="/case-studies/cost-per-lead-reduction" class="inline-block mt-4 text-sm font-semibold hover:underline" style="color:#00786E;">Read the cost per lead case study →</a>
-          </div>
+        <div class="row">
+          <div><h3 class="display">Paid Media Specialist</h3><p>Amplify, New South Wales, Australia<br />Remote contract, Mar 2024 – Dec 2024</p></div>
+          <div><p class="row-lead">Ran Meta and TikTok campaigns across nine markets, including the US and APAC, with 44 creators.</p>
+          <ul class="dots"><li>35% better cost efficiency than benchmark, through steady A/B testing</li><li>Cost per click down 15% to $0.60, and cost per purchase down 15% to $48</li><li>Helped qualify and onboard four new clients</li></ul></div>
         </div>
-
-        <!-- Result 4 -->
-        <div class="result-card rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Organic Social · Ramadhan Campaign</span>
-          <h3 class="text-2xl font-black mt-4 mb-1">Micellar Water Ramadhan Campaign</h3>
-          <p class="text-xs text-black/60 mb-4 font-medium">Ramadhan 2023</p>
-          <p class="text-black/60 text-sm leading-relaxed mb-6">
-            Placed Micellar Water dispensers in 9 busy mosques and musholla across Jakarta, so people could try the product on the spot. The campaign went viral organically.
-          </p>
-          <div class="grid grid-cols-3 gap-3 mb-6">
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">&gt;1,000</div>
-              <div class="text-xs text-black/60 mt-1">Content Shares</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">&gt;2.5M</div>
-              <div class="text-xs text-black/60 mt-1">Organic Impressions</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">7</div>
-              <div class="text-xs text-black/60 mt-1">Organic IG Posts</div>
-            </div>
-          </div>
-          <div class="border-t border-black/5 pt-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-black/60 mb-2">How it was achieved</p>
-            <ul class="space-y-1">
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Installed dispensers in 5 mosques & 4 musholla across Greater Jakarta</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Aligned brand message (#YakinPindahKe100%) with Ramadhan moment</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Offered direct product trial at the most contextually relevant time</li>
-            </ul>
-          </div>
+        <div class="row">
+          <div><h3 class="display">Connection Media Planner</h3><p>WPP Media (formerly GroupM), Jakarta<br />Mar 2020 – Oct 2022</p></div>
+          <div><p class="row-lead">Planned TV, radio, cinema, outdoor and digital campaigns for a leading men's skincare brand.</p>
+          <ul class="dots"><li>Reached 25M+ people, against a 20M industry benchmark</li><li>Contributed to a rise in market share from 42% to 52% in two years, validated by Nielsen</li></ul></div>
         </div>
+      </div>
+      <dl class="trio">
+        <div><dt>Studying</dt><dd>Full-Time MBA, Melbourne Business School, Sep 2026 – Sep 2028 (expected)</dd></div>
+        <div><dt>Before that</dt><dd>Institut Teknologi Bandung</dd></div>
+        <div><dt>English</dt><dd>IELTS 7.0 (C1)</dd></div>
+      </dl>
+    </div>
+  </section>
 
-        <!-- Result 5 -->
-        <div class="result-card rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">YouTube · Men Skincare</span>
-          <h3 class="text-2xl font-black mt-4 mb-1">Shampoo Color Launch on YouTube</h3>
-          <p class="text-xs text-black/60 mb-4 font-medium">March 2021</p>
-          <p class="text-black/60 text-sm leading-relaxed mb-6">
-            Identified the perfect YouTuber match for the brand's celebrity ambassador to create authentic conversation, delivering 50% lower CPV than competing celebrity options.
-          </p>
-          <div class="grid grid-cols-3 gap-3 mb-6">
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">485K</div>
-              <div class="text-xs text-black/60 mt-1">Views in 2 Weeks</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">2X</div>
-              <div class="text-xs text-black/60 mt-1">Engagement Rate vs KPI</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">50%</div>
-              <div class="text-xs text-black/60 mt-1">Lower CPV vs Competitors</div>
-            </div>
-          </div>
-          <div class="border-t border-black/5 pt-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-black/60 mb-2">How it was achieved</p>
-            <ul class="space-y-1">
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Researched YouTuber alignment with brand ambassador using YouTube data</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Identified contextually authentic match to build the right conversation angle</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Managed full administrative & deal process with talent management</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Result 6 -->
-        <div class="result-card rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Performance Optimization · E-Commerce</span>
-          <h3 class="text-2xl font-black mt-4 mb-1">Turbo Super Serum, #2 on Tokopedia</h3>
-          <p class="text-xs text-black/60 mb-4 font-medium">August 2022</p>
-          <p class="text-black/60 text-sm leading-relaxed mb-6">
-            Applied 1st-party data targeting and lookalike remarketing to drive the product to become the 2nd best-selling serum on Tokopedia. Contributed to 10-point market share increase (42% → 52%).
-          </p>
-          <div class="grid grid-cols-3 gap-3 mb-6">
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">2X</div>
-              <div class="text-xs text-black/60 mt-1">Higher CTR</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">40%</div>
-              <div class="text-xs text-black/60 mt-1">Higher VTR (YouTube)</div>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl font-black" style="color:#00786E;">23%</div>
-              <div class="text-xs text-black/60 mt-1">Lower CPC (Search)</div>
-            </div>
-          </div>
-          <div class="border-t border-black/5 pt-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-black/60 mb-2">How it was achieved</p>
-            <ul class="space-y-1">
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Applied 1st-party data targeting & lookalike remarketing in Meta Ads</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Picked more relevant targeting in Google Ads YouTube TrueView</li>
-              <li class="text-xs text-black/60 flex gap-2"><span style="color:#00786E;">›</span> Applied men's affinity keywords in Google Search campaigns</li>
-            </ul>
-          </div>
-        </div>
-
+  <section class="chapter paper" id="skills">
+    <div class="wrap">
+      <h2 class="display">What I can run for you</h2>
+      <div class="rows">
+        <div class="row"><h3>Meta Ads</h3><p>Sales, lead and Click-to-WhatsApp campaigns, plus Collaborative Ads (CPAS) for brands that sell on marketplaces</p></div>
+        <div class="row"><h3>TikTok Ads</h3><p>App install campaigns and TikTok Shop GMV Max, from product selection to creative supply</p></div>
+        <div class="row"><h3>Google Ads</h3><p>Search, YouTube, Performance Max and App campaigns</p></div>
+        <div class="row"><h3>Media planning</h3><p>Full-funnel plans across online video, connected TV, social and offline channels</p></div>
+        <div class="row"><h3>Lead generation</h3><p>Audience segments, sign-up funnels and creative tests that bring the cost per lead down</p></div>
+      </div>
+      <div class="columns">
+        <div><h3>Tools</h3><p>Meta Ads Manager, TikTok Ads, Google Ads, LinkedIn Sales Navigator, Apollo.io, HubSpot, Outreach</p></div>
+        <div><h3>Certifications</h3>
+          <ul class="certs"><li>Meta Certified Media Planning Professional</li><li>Meta Media Buying Professional</li><li>Meta Certified Digital Marketing Associate</li><li>Meta Certified Business Marketing Strategy</li><li>TikTok Certified Media Buying</li><li>Google Ads: Display, Search, Video, Measurement</li><li>Google Project Management Certificate</li><li>HubSpot: Inbound Sales Certified</li><li>HubSpot: Sales Hub Software Certified</li><li>LinkedIn Sales Navigator</li><li>Outreach Prospecting Specialist</li></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- Experience -->
-  <section id="experience" class="py-20 px-6" style="background-color: rgba(255,255,255,0.4);">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">Work Experience</p>
-      <h2 class="text-4xl md:text-5xl font-black mb-14 leading-tight">6+ years in paid media<br>at top agencies</h2>
-
-      <div class="space-y-8">
-
-        <!-- Digital Manager, Omnicom Media -->
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-            <div>
-              <h3 class="text-2xl font-black">Digital Manager</h3>
-              <p class="text-black/60 mt-1">at <span class="font-bold text-black">Omnicom Media</span> · Jakarta, Indonesia</p>
-            </div>
-            <span class="text-sm font-medium px-4 py-1.5 rounded-full bg-black/5">Feb 2026 – Oct 2026</span>
-          </div>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-green-700">OBJECTIVE</div>
-              <p class="text-sm text-black/70 leading-relaxed">
-                Lead end-to-end digital strategy and execution for a leading B2C telecommunications provider, managing a team of 3 to 4 planners and overseeing the client's monthly advertising investment portfolio.
-              </p>
-            </div>
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-blue-600">PLAN & EXECUTION</div>
-              <ul class="space-y-2">
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Increased the client's app installs by 500K+ net new users in total by scaling acquisition budgets into higher-intent media</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Reduced cost per customer acquisition (CAC) by 12% in 2026 vs. 2025 by reallocating investment toward the right funnel stages</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Collaborated with 3 agency partners across monthly and quarterly planning, reporting, and performance reviews</li>
-              </ul>
-              <div class="mt-4 p-3 rounded-lg text-sm font-semibold" style="background-color: rgba(0,199,183,0.12); color:#00786E;">
-                🏆 Helped the client win YouTube Works Awards Indonesia 2026, The Big Bang category
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Senior Digital Planner, Omnicom Media -->
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-            <div>
-              <h3 class="text-2xl font-black">Senior Digital Planner</h3>
-              <p class="text-black/60 mt-1">at <span class="font-bold text-black">Omnicom Media</span> · Jakarta, Indonesia</p>
-            </div>
-            <span class="text-sm font-medium px-4 py-1.5 rounded-full bg-black/5">Jan 2023 – Oct 2025</span>
-          </div>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-green-700">OBJECTIVE</div>
-              <p class="text-sm text-black/70 leading-relaxed">
-                Manage a $2.5M+ annual digital media budget for a major Personal & Healthcare brand, optimizing ROAS and cost efficiency while expanding the agency's portfolio through business pitching.
-              </p>
-            </div>
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-blue-600">PLAN & EXECUTION</div>
-              <ul class="space-y-2">
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Generated 280K+ high-intent retail leads and reduced Cost per Lead from USD 40 to under USD 1 (97% reduction)</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Doubled annual retail leads from 300K+ to 670K+ within one year while achieving a 38% reduction in marketing spend</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Delivered 6.2x ROAS on Meta CPAS campaigns and 12K+ Click-to-WhatsApp leads at under USD 0.50 per conversation</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Contributed to 5 business pitches across investment apps, furniture, health & beauty, personal care, and baby care</li>
-              </ul>
-              <div class="mt-4 p-3 rounded-lg text-sm font-semibold" style="background-color: rgba(0,199,183,0.12); color:#00786E;">
-                🏆 25–30% better cost efficiency than industry benchmarks
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Amplify Australia -->
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-            <div>
-              <h3 class="text-2xl font-black">Paid Media Specialist <span class="text-base font-medium text-black/60">(Contract)</span></h3>
-              <p class="text-black/60 mt-1">at <span class="font-bold text-black">Amplify</span> · New South Wales, Australia (Remote)</p>
-            </div>
-            <span class="text-sm font-medium px-4 py-1.5 rounded-full bg-black/5">Mar 2024 – Dec 2024</span>
-          </div>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-green-700">OBJECTIVE</div>
-              <p class="text-sm text-black/70 leading-relaxed">
-                Lead multi-market paid media campaigns across 9 regions including the U.S. and APAC, collaborating with 44 creators and cross-regional stakeholders across Meta and TikTok.
-              </p>
-            </div>
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-blue-600">PLAN & EXECUTION</div>
-              <ul class="space-y-2">
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Drove 35% cost efficiency versus benchmark through continuous A/B testing and audience refinement</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Reduced Cost per Click by 15% (to USD 0.60) and Cost per Purchase by 15% (USD 48) through AI-assisted optimization</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Contributed an estimated 5% revenue increase from Q2 2024 by qualifying and onboarding 4 new clients</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- WPP Media -->
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-            <div>
-              <h3 class="text-2xl font-black">Connection Media Planner</h3>
-              <p class="text-black/60 mt-1">at <span class="font-bold text-black">WPP Media</span> (formerly known as GroupM) · Jakarta, Indonesia</p>
-            </div>
-            <span class="text-sm font-medium px-4 py-1.5 rounded-full bg-black/5">Mar 2020 – Oct 2022</span>
-          </div>
-          <div class="grid md:grid-cols-2 gap-6">
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-green-700">OBJECTIVE</div>
-              <p class="text-sm text-black/70 leading-relaxed">
-                Help a leading men skincare brand increase its market share in the Men Care Category through brand awareness, precision targeting, and omnichannel campaign execution across digital and traditional platforms.
-              </p>
-            </div>
-            <div>
-              <div class="inline-block px-3 py-1 rounded text-white text-xs font-bold mb-3 bg-blue-600">PLAN & EXECUTION</div>
-              <ul class="space-y-2">
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Planned omnichannel campaigns (TV, Radio, Cinema, OOH, Digital) reaching 25M+ unique users, surpassing the 20M industry benchmark</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Led targeted digital campaigns generating USD 4M+ in annualized revenue and supporting 10% market share growth</li>
-                <li class="text-sm text-black/70 flex gap-2"><span style="color:#00786E;" class="font-bold">›</span> Played a key role in driving the brand to over 50% market share (July 2022), ranking #1 in Indonesia, validated by Nielsen data</li>
-              </ul>
-              <div class="mt-4 p-3 rounded-lg text-sm font-semibold" style="background-color: rgba(0,199,183,0.12); color:#00786E;">
-                🏆 Contributed to 10-point market share increase (42% → 52%) over two years
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Education -->
-      <h2 class="text-3xl font-black mt-16 mb-8">Education</h2>
-      <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h3 class="text-2xl font-black">Full-Time MBA</h3>
-            <p class="text-black/60 mt-1">at <span class="font-bold text-black">Melbourne Business School</span> · Melbourne, Australia</p>
-          </div>
-          <span class="text-sm font-medium px-4 py-1.5 rounded-full bg-black/5">Sep 2026 – Sep 2028 (expected)</span>
-        </div>
+  <section class="chapter faq" id="faq" style="border:0">
+    <div class="wrap">
+      <h2 class="h-section display">Questions people ask</h2>
+      <div class="rows">
+        <div class="row"><h3>Who is Christofer Yusalfino?</h3><p>Christofer Yusalfino is a performance marketing manager moving from Jakarta to Melbourne in January 2027, with over six years of experience managing paid media across Meta, TikTok and Google Ads. He is studying a full-time MBA at Melbourne Business School. Before that he was Digital Manager at Omnicom Media, and he has also worked at WPP Media (formerly GroupM) and as a remote contract paid media specialist for an agency in New South Wales, Australia.</p></div>
+        <div class="row"><h3>What results has Christofer Yusalfino delivered?</h3><p>His campaign results include 6.2x return on ad spend on Meta Collaborative Ads (CPAS), a 97% cost-per-lead reduction from USD 40 to under USD 1, 670,000+ first-party retail leads generated in a single year while cutting spend 38%, and USD 0.49 cost per Click-to-WhatsApp conversation against a USD 1.36 market benchmark.</p></div>
+        <div class="row"><h3>Is Christofer Yusalfino available for remote roles?</h3><p>Yes. He is moving to Melbourne, Australia, in January 2027 and is looking for part-time remote work alongside his MBA, with companies in Australia or overseas. He can work up to 48 hours a fortnight during term and full-time during semester breaks. He has prior remote experience as a contract Paid Media Specialist for an agency in New South Wales, Australia, where he ran campaigns across nine markets including the US and APAC, and holds an IELTS 7.0 (C1) English qualification.</p></div>
+        <div class="row"><h3>Which advertising platforms does Christofer Yusalfino specialise in?</h3><p>He specialises in Meta Ads including Collaborative Ads (CPAS), TikTok Ads including TikTok Shop GMV Max, and Google Ads including Performance Max. He is Meta certified in media planning, media buying, digital marketing and business marketing strategy, and TikTok certified in media buying.</p></div>
+        <div class="row"><h3>What time zone does he work in?</h3><p>He is in Jakarta (GMT+7) until early January 2027, then in Melbourne (GMT+11 during daylight saving, GMT+10 the rest of the year). Both cover business hours across Asia-Pacific. From Melbourne, mornings overlap with the afternoon on the US West Coast, and evenings overlap with the morning in the UK and Europe.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Skills & Certifications -->
-  <section id="skills" class="py-20 px-6">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">Skills & Certifications</p>
-      <h2 class="text-4xl md:text-5xl font-black mb-14 leading-tight">Paid media skills and certifications</h2>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="md:col-span-2">
-          <h3 class="font-bold text-lg mb-4">Certifications</h3>
-          <div class="grid sm:grid-cols-2 gap-2">
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">IELTS 7.0 (C1 Level)</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">Meta Certified Media Planning Professional</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">Meta Media Buying Professional</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">Meta Certified Digital Marketing Associate</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">Meta Certified Business Marketing Strategy</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">Google Ads: Display, Search, Video, Measurement</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">TikTok Certified Media Buying</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">Google Project Management Certificate</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">Outreach Prospecting Specialist</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">LinkedIn Sales Navigator</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">HubSpot: Inbound Sales Certified</span>
-            </div>
-            <div class="flex items-center gap-2 p-3 rounded-xl border border-black/5" style="background-color: rgba(255,255,255,0.6);">
-              <span style="color:#00786E;" class="font-bold text-lg">✓</span>
-              <span class="text-sm text-black/70">HubSpot: Sales Hub Software Certified</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-8">
-          <div>
-            <h3 class="font-bold text-lg mb-4">Software & Tools</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-2 rounded-xl text-sm font-medium border border-black/10" style="background-color: rgba(255,255,255,0.6);">Meta Ads Manager</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium border border-black/10" style="background-color: rgba(255,255,255,0.6);">TikTok Ads</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium border border-black/10" style="background-color: rgba(255,255,255,0.6);">Google Ads</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium border border-black/10" style="background-color: rgba(255,255,255,0.6);">LinkedIn Sales Navigator</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium border border-black/10" style="background-color: rgba(255,255,255,0.6);">Apollo.io</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium border border-black/10" style="background-color: rgba(255,255,255,0.6);">HubSpot</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium border border-black/10" style="background-color: rgba(255,255,255,0.6);">Outreach</span>
-            </div>
-          </div>
-
-          <div>
-            <h3 class="font-bold text-lg mb-4">Personal Skills</h3>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-2 rounded-xl text-sm font-medium text-white" style="background-color:#00786E;">Campaign Management</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium text-white" style="background-color:#00786E;">Full-Funnel Strategy</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium text-white" style="background-color:#00786E;">Data-Driven Optimization</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium text-white" style="background-color:#00786E;">Media Planning & Buying</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium text-white" style="background-color:#00786E;">Lead Generation</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium text-white" style="background-color:#00786E;">Client Servicing</span>
-              <span class="px-3 py-2 rounded-xl text-sm font-medium text-white" style="background-color:#00786E;">Storytelling</span>
-            </div>
-          </div>
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="display">Let's work together</h2>
+      <div class="split">
+        <p class="lede">Need someone to run your paid media? Tell me what you're trying to achieve and we'll take it from there.</p>
+        <div class="ways">
+          <a href="mailto:christofer.yusalfino@gmail.com"><span>Email</span><span>christofer.yusalfino@gmail.com</span></a>
+          <a href="https://wa.me/6282242509944?text=Hi%20Chris!%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20potential%20collaboration" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span>+62 822 4250 9944</span></a>
+          <a href="https://www.linkedin.com/in/christoferyusalfino" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>christoferyusalfino</span></a>
+          <a href="https://instagram.com/yusalfino" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@yusalfino</span></a>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Featured Case Studies -->
-  <section id="case-studies" class="py-20 px-6" style="background-color: rgba(255,255,255,0.4);">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">Case Studies</p>
-      <h2 class="text-4xl md:text-5xl font-black mb-4 leading-tight">Performance marketing case studies</h2>
-      <p class="text-black/60 text-lg mb-14 max-w-xl">
-        Six campaigns from start to finish: what was in the way, what I decided, and what actually made the difference.
-      </p>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <a href="/case-studies/meta-cpas-shopee-roas" class="result-card rounded-2xl p-8 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Meta CPAS</span>
-          <div class="text-4xl font-black mt-5 mb-2" style="color:#00786E;">6.18x</div>
-          <h3 class="text-xl font-black mb-3 leading-tight">Meta CPAS ads that converted on Shopee</h3>
-          <p class="text-sm text-black/60 leading-relaxed mb-4">
-            Restoring the conversion signal on a marketplace, then concentrating budget on a 60-day buyer window.
-          </p>
-          <span class="text-sm font-semibold" style="color:#00786E;">Read case study →</span>
-        </a>
-
-        <a href="/case-studies/cost-per-lead-reduction" class="result-card rounded-2xl p-8 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Lead Generation</span>
-          <div class="text-4xl font-black mt-5 mb-2" style="color:#00786E;">97%</div>
-          <h3 class="text-xl font-black mb-3 leading-tight">Cost per lead cut from $40 to under $1</h3>
-          <p class="text-sm text-black/60 leading-relaxed mb-4">
-            Three changes that built on each other took CPL below $1. The next year, volume doubled on a budget 38% smaller.
-          </p>
-          <span class="text-sm font-semibold" style="color:#00786E;">Read case study →</span>
-        </a>
-
-        <a href="/case-studies/tiktok-shop-gmv-max" class="result-card rounded-2xl p-8 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">TikTok Shop</span>
-          <div class="text-4xl font-black mt-5 mb-2" style="color:#00786E;">Up to 7.0x</div>
-          <h3 class="text-xl font-black mb-3 leading-tight">TikTok Shop GMV Max: up to 7.0x ROAS against a 4.0x target</h3>
-          <p class="text-sm text-black/60 leading-relaxed mb-4">
-            When the platform automates bidding, the work moves upstream to catalogue, product mix and creative.
-          </p>
-          <span class="text-sm font-semibold" style="color:#00786E;">Read case study →</span>
-        </a>
-
-        <a href="/case-studies/telecom-festive-awareness-campaign" class="result-card rounded-2xl p-8 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Awareness</span>
-          <div class="text-4xl font-black mt-5 mb-2" style="color:#00786E;">59% VTR</div>
-          <h3 class="text-xl font-black mb-3 leading-tight">An award-winning festive campaign, from launch to finish</h3>
-          <p class="text-sm text-black/60 leading-relaxed mb-4">
-            YouTube Works Awards 2026 winner, The Big Bang category, with a 59% view-through rate against a 34.3% telco benchmark.
-          </p>
-          <span class="text-sm font-semibold" style="color:#00786E;">Read case study →</span>
-        </a>
-
-        <a href="/case-studies/telecom-roaming-app-campaign" class="result-card rounded-2xl p-8 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Purchases</span>
-          <div class="text-4xl font-black mt-5 mb-2" style="color:#00786E;">11–13%</div>
-          <h3 class="text-xl font-black mb-3 leading-tight">Promoting a telecom service to pilgrims during the Hajj period</h3>
-          <p class="text-sm text-black/60 leading-relaxed mb-4">
-            Planning media around the real decision maker, then moving budget out of a weak channel early.
-          </p>
-          <span class="text-sm font-semibold" style="color:#00786E;">Read case study →</span>
-        </a>
-
-        <a href="/case-studies/streaming-app-install-campaign" class="result-card rounded-2xl p-8 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-          <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Installs</span>
-          <div class="text-4xl font-black mt-5 mb-2" style="color:#00786E;">~$0.03</div>
-          <h3 class="text-xl font-black mb-3 leading-tight">Cost per install at about a quarter of the usual level</h3>
-          <p class="text-sm text-black/60 leading-relaxed mb-4">
-            Rebuilding a streaming app's budget during 2026's biggest football tournament.
-          </p>
-          <span class="text-sm font-semibold" style="color:#00786E;">Read case study →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq" class="py-20 px-6">
-    <div class="max-w-6xl mx-auto">
-      <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">FAQ</p>
-      <h2 class="text-4xl md:text-5xl font-black mb-14 leading-tight">Questions people ask.</h2>
-
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <h3 class="font-bold text-lg mb-3">Who is Christofer Yusalfino?</h3>
-          <p class="text-black/60 leading-relaxed">
-            Christofer Yusalfino is a performance marketing manager moving from Jakarta to Melbourne in January 2027, with over six years of experience
-            managing paid media across Meta, TikTok and Google Ads. He is studying a full-time MBA at Melbourne Business School. Before that he was Digital Manager at Omnicom Media, and he has also worked at WPP Media (formerly GroupM) and as a remote contract paid media specialist for an agency in New South Wales, Australia.
-          </p>
-        </div>
-
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <h3 class="font-bold text-lg mb-3">What results has he delivered?</h3>
-          <p class="text-black/60 leading-relaxed">
-            6.2x return on ad spend on Meta Collaborative Ads (CPAS); a 97% cost-per-lead reduction from $40 to
-            under $1; 670,000+ first-party retail leads generated in a single year while cutting spend 38%; and
-            $0.49 cost per Click-to-WhatsApp conversation against a $1.36 market benchmark.
-          </p>
-        </div>
-
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <h3 class="font-bold text-lg mb-3">Is he available for remote roles?</h3>
-          <p class="text-black/60 leading-relaxed">
-            Yes. He is moving to Melbourne, Australia, in January 2027 and is looking for part-time remote work alongside his MBA, with companies in Australia or overseas. He can work up to 48 hours a fortnight during term and full-time during semester breaks. He has prior remote experience as a contract Paid Media Specialist for an
-            agency in New South Wales, Australia, running campaigns across nine markets including the US and APAC,
-            and holds an IELTS 7.0 (C1) English qualification.
-          </p>
-        </div>
-
-        <div class="rounded-2xl p-8 border border-black/10" style="background-color: rgba(255,255,255,0.6);">
-          <h3 class="font-bold text-lg mb-3">Which platforms does he specialise in?</h3>
-          <p class="text-black/60 leading-relaxed">
-            Meta Ads including Collaborative Ads (CPAS), TikTok Ads including TikTok Shop GMV Max, and Google Ads
-            including Performance Max. He is Meta certified in media planning, media buying, digital marketing and
-            business marketing strategy, and TikTok certified in media buying.
-          </p>
-        </div>
-
-        <div class="rounded-2xl p-8 border border-black/10 md:col-span-2" style="background-color: rgba(255,255,255,0.6);">
-          <h3 class="font-bold text-lg mb-3">What time zone does he work in?</h3>
-          <p class="text-black/60 leading-relaxed">
-            He is in Jakarta (GMT+7) until early January 2027, then in Melbourne (GMT+11 during daylight saving, GMT+10 the rest of the year). Both cover business hours across Asia-Pacific. From Melbourne, mornings overlap with the afternoon on the US West Coast, and evenings overlap with the morning in the UK and Europe.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact / CTA -->
-  <section id="contact" class="py-20 px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="rounded-3xl p-12 md:p-20 text-center relative overflow-hidden" style="background-color:#0E1E25;">
-        <div class="blob" style="width:340px; height:340px; top:-120px; left:-80px; background:#00C7B7; opacity:0.4;"></div>
-        <div class="blob" style="width:300px; height:300px; bottom:-140px; right:-60px; background:#FF6B4A; opacity:0.4;"></div>
-        <h2 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight relative z-10">
-          Let's Work<br>
-          <span style="color:#FF6B4A;">Together</span>
-        </h2>
-        <p class="text-white/50 text-xl mb-12 max-w-xl mx-auto relative z-10">
-          Need someone to run your paid media? Tell me what you're trying to achieve and we'll take it from there.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center relative z-10">
-          <a href="mailto:christofer.yusalfino@gmail.com"
-             class="flex items-center gap-3 px-6 py-4 rounded-full text-sm font-semibold text-black transition-opacity hover:opacity-80"
-             style="background-color:#FF6B4A;">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-            </svg>
-            christofer.yusalfino@gmail.com
-          </a>
-          <a href="https://wa.me/6282242509944?text=Hi%20Chris!%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20potential%20collaboration" target="_blank" rel="noopener noreferrer"
-             class="flex items-center gap-3 px-6 py-4 rounded-full text-sm font-semibold text-white hover:opacity-90 transition-opacity"
-             style="background-color: #008069;">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.157 1.534 5.933L0 24l6.232-1.512A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 2c5.523 0 10 4.477 10 10s-4.477 10-10 10a9.96 9.96 0 01-5.003-1.34l-.358-.214-3.724.902.938-3.617-.235-.375A9.953 9.953 0 012 12C2 6.477 6.477 2 12 2zm-1.07 4.5c-.198-.007-.37-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51z"/>
-            </svg>
-            Christofer Yusalfino
-          </a>
-          <a href="https://www.linkedin.com/in/christoferyusalfino" target="_blank" rel="noopener noreferrer"
-             class="flex items-center gap-3 px-6 py-4 rounded-full text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-             style="background-color: rgba(255,255,255,0.1);">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-            LinkedIn
-          </a>
-          <a href="https://instagram.com/yusalfino" target="_blank" rel="noopener noreferrer"
-             class="flex items-center gap-3 px-6 py-4 rounded-full text-sm font-semibold text-white hover:bg-white/20 transition-colors"
-             style="background-color: rgba(255,255,255,0.1);">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
-            </svg>
-            @yusalfino
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="py-10 px-6 border-t border-black/10">
-    <div class="max-w-6xl mx-auto">
-      <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2 mb-6 text-sm">
-        <a href="/case-studies/" class="py-1 text-black/60 hover:text-black transition-colors">All Case Studies</a>
-        <a href="/case-studies/meta-cpas-shopee-roas" class="py-1 text-black/60 hover:text-black transition-colors">Meta CPAS: 6.18x ROAS</a>
-        <a href="/case-studies/cost-per-lead-reduction" class="py-1 text-black/60 hover:text-black transition-colors">Cutting CPL 97%</a>
-        <a href="/case-studies/tiktok-shop-gmv-max" class="py-1 text-black/60 hover:text-black transition-colors">TikTok Shop GMV Max</a>
-        <a href="#faq" class="py-1 text-black/60 hover:text-black transition-colors">FAQ</a>
-      </nav>
-      <div class="flex flex-wrap justify-between items-center gap-4 text-sm text-black/60 border-t border-black/5 pt-6">
-        <span>© 2026 Christofer Yusalfino. All rights reserved.</span>
-        <span>Performance Marketing · Moving to Melbourne, January 2027 · Last updated 23 December 2026</span>
-      </div>
+  <footer class="foot">
+    <div class="wrap">
+      <ul>
+        <li><a href="/case-studies/">All case studies</a></li>
+        <li><a href="/case-studies/meta-cpas-shopee-roas">Meta CPAS: 6.18x ROAS</a></li>
+        <li><a href="/case-studies/cost-per-lead-reduction">Cutting cost per lead 97%</a></li>
+        <li><a href="/case-studies/tiktok-shop-gmv-max">TikTok Shop GMV Max</a></li>
+        <li><a href="#main">Back to top</a></li>
+      </ul>
+      <p class="foot-end"><span>© 2026 Christofer Yusalfino. All rights reserved.</span><span>Performance Marketing · Moving to Melbourne, January 2027 · Last updated 23 December 2026</span></p>
     </div>
   </footer>
-
-  <script>
-    function toggleMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const hidden = menu.classList.toggle('hidden');
-      document.getElementById('menu-button').setAttribute('aria-expanded', String(!hidden));
-    }
-  </script>
-
+  <script src="/assets/home.js"></script>
 </body>
 </html>
