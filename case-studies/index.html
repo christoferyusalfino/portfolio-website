@@ -28,35 +28,9 @@
   <meta name="twitter:title" content="Performance Marketing Case Studies | Christofer Yusalfino" />
   <meta name="twitter:description" content="Six campaigns broken down: strategy, execution and results." />
   <meta name="twitter:image" content="https://www.yusalfino.com/og/og-case-studies.png" />
-  <link rel="stylesheet" href="/assets/site.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    html { scroll-behavior: smooth; }
-    body { background-color: #FFFFFF; font-family: 'Inter', sans-serif; }
-    .blob { position: absolute; border-radius: 999px; filter: blur(80px); opacity: 0.55; z-index: 0; }
-    .hero-dark { background-color: #0E1E25; }
-    .cs-card:hover { box-shadow: 0 8px 30px rgba(14,30,37,0.10); transition: box-shadow 0.2s; }
-    /* Card stack: each card sticks, the next one slides over it */
-    .cs-stack.is-stacked > .cs-card { position: sticky; top: calc(var(--stack-top) + var(--i) * var(--stack-peek)); min-height: var(--stack-h); display: flex; flex-direction: column; justify-content: center; background-color: #FFFFFF !important; box-shadow: 0 -6px 24px rgba(14,30,37,0.08); transform: scale(var(--s, 1)); transform-origin: top center; }
-    .cs-stack.is-compact > .cs-card { padding: 22px; }
-    .cs-stack.is-stacked > .cs-card:hover { box-shadow: 0 8px 30px rgba(14,30,37,0.16); }
-    /* Timeline: the date sticks while its campaign scrolls past, the line fills with the scroll */
-    .tl { position: relative; list-style: none; margin: 0; padding: 0; }
-    .tl-rail { position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; background: rgba(14,30,37,0.12); }
-    .tl-fill { display: block; width: 100%; height: 100%; background: linear-gradient(#00C7B7, #00786E); transform: scaleY(var(--p, 1)); transform-origin: top; }
-    .tl-item { position: relative; padding: 40px 0 0 40px; }
-    .tl-date { position: relative; font-weight: 900; font-size: 24px; line-height: 1.2; color: #0E1E25; margin-bottom: 16px; }
-    .tl-date::before { content: ""; position: absolute; left: -40px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; border: 4px solid #00786E; }
-    .tl-body { display: block; padding: 24px; border: 1px solid rgba(14,30,37,0.12); border-radius: 16px; transition: border-color 0.2s; }
-    .tl-body:hover { border-color: #00786E; }
-    @media (min-width: 768px) {
-      .tl-item { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding-top: 72px; align-items: start; }
-      .tl-date { position: sticky; top: 110px; font-size: 30px; margin: 0; }
-      .tl-date::before { top: 10px; }
-    }
-  </style>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <meta name="theme-color" content="#0A1114" />
 
   <script type="application/ld+json">
   {
@@ -112,256 +86,93 @@
   }
   </script>
 </head>
-<body class="text-dark">
-
-  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 hero-dark">
-    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" aria-label="Christofer Yusalfino, home" class="flex items-center gap-3 group">
-        <img src="/cy-logo-mark-teal-192px.png" alt="Christofer Yusalfino logo" width="40" height="40" class="rounded-full" />
-        <span class="font-bold text-base tracking-tight text-white group-hover:opacity-80 transition-opacity">Christofer Yusalfino</span>
-      </a>
-      <div class="hidden md:flex items-center gap-8">
-        <a href="/#about" class="text-sm font-medium text-white/70 hover:text-white transition-colors">About</a>
-        <a href="/#results" class="text-sm font-medium text-white/70 hover:text-white transition-colors">Results</a>
-        <a href="/#experience" class="text-sm font-medium text-white/70 hover:text-white transition-colors">Experience</a>
-        <a href="mailto:christofer.yusalfino@gmail.com" class="text-sm font-semibold px-5 py-2.5 rounded-full text-dark transition-opacity hover:opacity-80" style="background-color:#00C7B7;">Let's Talk</a>
-      </div>
-      <a href="/" class="md:hidden text-sm font-medium text-white/80">← Home</a>
-    </div>
-  </nav>
-
-  <!-- Hero -->
-  <header class="pt-32 pb-20 px-6 relative overflow-hidden hero-dark">
-    <div class="blob" style="width:420px; height:420px; top:-120px; right:-100px; background:#00C7B7;"></div>
-    <div class="blob" style="width:340px; height:340px; bottom:-180px; left:-120px; background:#FF6B4A;"></div>
-    <div class="max-w-5xl mx-auto relative z-10">
-      <nav aria-label="Breadcrumb" class="mb-8">
-        <ol class="flex flex-wrap items-center gap-2 text-sm text-white/60">
-          <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
-          <li aria-hidden="true">›</li>
-          <li class="text-white/70">Case Studies</li>
-        </ol>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand display" href="/" aria-label="Christofer Yusalfino, home"><img src="/cy-logo-mark-teal-192px.png" alt="" width="36" height="36" />Christofer Yusalfino</a>
+      <button id="menu-button" class="menu-btn btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="nav-links" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/case-studies/" aria-current="page">Case studies</a>
+        <a href="/#results">Results</a>
+        <a href="/#about">Background</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="https://wa.me/6282242509944?text=Hi%20Chris!%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20potential%20collaboration" target="_blank" rel="noopener noreferrer">Let's talk</a>
       </nav>
-
-      <p class="text-sm font-semibold uppercase tracking-widest mb-6" style="color:#00C7B7;">Case Studies</p>
-      <h1 class="text-4xl md:text-6xl font-black leading-none mb-6 tracking-tight text-white">
-        Performance marketing<br><span style="color:#00C7B7;">case studies</span>
-      </h1>
-      <p class="text-xl text-white/60 max-w-2xl leading-relaxed">
-        Six campaigns from start to finish: what was in the way, what I decided, how it ran, and what actually made
-        the difference. Written for anyone who wants to see how the numbers happened.
-      </p>
     </div>
   </header>
 
-  <!-- Cards -->
-  <main class="py-20 px-6">
-    <div class="cs-stack max-w-5xl mx-auto space-y-6">
-
-      <a href="/case-studies/streaming-app-install-campaign" class="cs-card rounded-2xl p-8 md:p-10 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-        <div class="grid md:grid-cols-3 gap-8 items-center">
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Installs · Streaming</span>
-            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">Around $0.03 per install during 2026's biggest football tournament</h2>
-            <p class="text-black/60 leading-relaxed mb-4">
-              Two channels cost far more than expected. We split the budget into three funnels and moved money to channels we trusted. The result was 600K+ installs and 500K+ new subscribers.
-            </p>
-            <p class="text-xs text-black/60 font-medium mb-4">2026 · Digital Manager</p>
-            <span class="text-sm font-semibold" style="color:#00786E;">Read full case study →</span>
-          </div>
-          <dl class="kpi-card">
-            <div><dt>Cost per install</dt><dd>~$0.03</dd></div>
-            <div><dt>App installs</dt><dd>600K+</dd></div>
-            <div><dt>New subscribers</dt><dd>500K+</dd></div>
-          </dl>
-        </div>
-      </a>
-
-      <a href="/case-studies/telecom-roaming-app-campaign" class="cs-card rounded-2xl p-8 md:p-10 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-        <div class="grid md:grid-cols-3 gap-8 items-center">
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Purchases · Telecom</span>
-            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">Promoting a telecom service to pilgrims during the Hajj period</h2>
-            <p class="text-black/60 leading-relaxed mb-4">
-              Older parents used the product, but their adult children often chose it. We planned media around the children and stopped a weak channel early.
-            </p>
-            <p class="text-xs text-black/60 font-medium mb-4">2026 · Digital Manager<br>*Based on internal reporting</p>
-            <span class="text-sm font-semibold" style="color:#00786E;">Read full case study →</span>
-          </div>
-          <dl class="kpi-card">
-            <div><dt>Lower cost per purchase</dt><dd>11–13%</dd></div>
-            <div><dt>Commercial result*</dt><dd>Above target</dd></div>
-            <div><dt>Campaigns we optimised through</dt><dd>Google App</dd></div>
-          </dl>
-        </div>
-      </a>
-
-      <a href="/case-studies/telecom-festive-awareness-campaign" class="cs-card rounded-2xl p-8 md:p-10 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-        <div class="grid md:grid-cols-3 gap-8 items-center">
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Awareness · Telecom</span>
-            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">An award-winning festive campaign, from launch to finish</h2>
-            <p class="text-black/60 leading-relaxed mb-4">
-              I joined one week before launch with the plan already written. We timed ads to the daily peaks, moved budget to awareness and kept the creative fresh.
-            </p>
-            <p class="text-xs text-black/60 font-medium mb-4">2026 · Digital Manager</p>
-            <span class="text-sm font-semibold" style="color:#00786E;">Read full case study →</span>
-          </div>
-          <dl class="kpi-card">
-            <div><dt>View-through rate, against a 34.3% telco benchmark</dt><dd>59%</dd></div>
-            <div><dt>YouTube Works Awards 2026, The Big Bang category</dt><dd>Winner</dd></div>
-            <div><dt>Positive YouTube sentiment, from the comment section</dt><dd>68%</dd></div>
-          </dl>
-        </div>
-      </a>
-
-      <a href="/case-studies/tiktok-shop-gmv-max" class="cs-card rounded-2xl p-8 md:p-10 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-        <div class="grid md:grid-cols-3 gap-8 items-center">
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">TikTok Shop · Beauty &amp; Personal Care</span>
-            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">TikTok Shop GMV Max: up to 7.0x ROAS against a 4.0x target</h2>
-            <p class="text-black/60 leading-relaxed mb-4">
-              When the platform automates bidding, the work moves upstream to catalogue quality, product
-              selection and creative supply. The campaign met its target 10 months in a row.
-            </p>
-            <p class="text-xs text-black/60 font-medium mb-4">Senior Digital Planner</p>
-            <span class="text-sm font-semibold" style="color:#00786E;">Read full case study →</span>
-          </div>
-          <dl class="kpi-card">
-            <div><dt>Best-month ROAS, against a 4.0x target</dt><dd>7.0x</dd></div>
-            <div><dt>In a row on target</dt><dd>10 months</dd></div>
-            <div><dt>Monthly budget</dt><dd>$6–9K</dd></div>
-          </dl>
-        </div>
-      </a>
-
-      <a href="/case-studies/cost-per-lead-reduction" class="cs-card rounded-2xl p-8 md:p-10 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-        <div class="grid md:grid-cols-3 gap-8 items-center">
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Lead Generation · Beauty &amp; Personal Care</span>
-            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">Cost per lead cut from $40 to under $1</h2>
-            <p class="text-black/60 leading-relaxed mb-4">
-              At $40 a lead, a first-party data strategy is arithmetically impossible. Three changes that built on each
-              other took it below $1. The next year, volume doubled on a budget 38% smaller.
-            </p>
-            <p class="text-xs text-black/60 font-medium mb-4">2023 – 2024 · Senior Digital Planner</p>
-            <span class="text-sm font-semibold" style="color:#00786E;">Read full case study →</span>
-          </div>
-          <dl class="kpi-card">
-            <div><dt>Lower cost per lead</dt><dd>97%</dd></div>
-            <div><dt>Annual leads</dt><dd>670K+</dd></div>
-            <div><dt>Marketing spend</dt><dd>−38%</dd></div>
-          </dl>
-        </div>
-      </a>
-
-      <a href="/case-studies/meta-cpas-shopee-roas" class="cs-card rounded-2xl p-8 md:p-10 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
-        <div class="grid md:grid-cols-3 gap-8 items-center">
-          <div class="md:col-span-2">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Meta CPAS · Beauty &amp; Personal Care</span>
-            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">Meta CPAS ads that converted on Shopee</h2>
-            <p class="text-black/60 leading-relaxed mb-4">
-              A brand selling through a marketplace could not see which ads drove which sales. CPAS restored the
-              signal, and the budget then went to people who had bought in the last 60 days.
-            </p>
-            <p class="text-xs text-black/60 font-medium mb-4">February – April 2024 · Senior Digital Planner</p>
-            <span class="text-sm font-semibold" style="color:#00786E;">Read full case study →</span>
-          </div>
-          <dl class="kpi-card">
-            <div><dt>Return on ad spend</dt><dd>6.18x</dd></div>
-            <div><dt>Marketplace sales</dt><dd>41K+</dd></div>
-            <div><dt>Cost per acquisition</dt><dd>$0.70</dd></div>
-          </dl>
-        </div>
-      </a>
-
+  <main id="main">
+  <header class="case-head">
+    <div class="wrap">
+      <h1 class="chapter-title display">Case studies</h1>
+      <p class="lede">Six campaigns from start to finish: what was in the way, what I decided, how it ran, and what actually made the difference. Written for anyone who wants to see how the numbers happened.</p>
     </div>
+  </header>
 
-    <!-- Timeline -->
-    <section aria-labelledby="tl-title" class="max-w-5xl mx-auto" style="padding-top:112px;">
-      <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">Timeline</p>
-      <h2 id="tl-title" class="text-3xl md:text-4xl font-black mb-6 leading-tight">When each campaign ran</h2>
-      <ol class="tl">
-        <li class="tl-rail" aria-hidden="true" role="presentation"><span class="tl-fill"></span></li>
-        <li class="tl-item">
-          <p class="tl-date">Jun – Jul&nbsp;2026</p>
-          <a href="/case-studies/streaming-app-install-campaign" class="tl-body">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Installs</span>
-            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Around $0.03 per install during 2026's biggest football tournament</h3>
-            <p class="text-black/60">About a quarter of the usual cost</p>
-          </a>
-        </li>
-        <li class="tl-item">
-          <p class="tl-date">May – Jun&nbsp;2026</p>
-          <a href="/case-studies/telecom-roaming-app-campaign" class="tl-body">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Purchases</span>
-            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Promoting a telecom service to pilgrims during the Hajj period</h3>
-            <p class="text-black/60">Commercial result above target</p>
-          </a>
-        </li>
-        <li class="tl-item">
-          <p class="tl-date">Feb – Mar&nbsp;2026</p>
-          <a href="/case-studies/telecom-festive-awareness-campaign" class="tl-body">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Awareness</span>
-            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">An award-winning festive campaign, from launch to finish</h3>
-            <p class="text-black/60">59% view-through rate</p>
-          </a>
-        </li>
-        <li class="tl-item">
-          <p class="tl-date">Mar&nbsp;2024 – Jan&nbsp;2025</p>
-          <a href="/case-studies/tiktok-shop-gmv-max" class="tl-body">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">TikTok Shop</span>
-            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">TikTok Shop GMV Max: up to 7.0x ROAS against a 4.0x target</h3>
-            <p class="text-black/60">10 months in a row on target</p>
-          </a>
-        </li>
-        <li class="tl-item">
-          <p class="tl-date">Jan&nbsp;2023 – Dec&nbsp;2024</p>
-          <a href="/case-studies/cost-per-lead-reduction" class="tl-body">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Lead Generation</span>
-            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Cost per lead cut from $40 to under $1</h3>
-            <p class="text-black/60">97% lower cost per lead</p>
-          </a>
-        </li>
-        <li class="tl-item">
-          <p class="tl-date">Feb – Apr&nbsp;2024</p>
-          <a href="/case-studies/meta-cpas-shopee-roas" class="tl-body">
-            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Meta CPAS</span>
-            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Meta CPAS ads that converted on Shopee</h3>
-            <p class="text-black/60">6.18x return on ad spend</p>
-          </a>
-        </li>
-      </ol>
-    </section>
-  </main>
+  <div class="wrap">
+  <div class="cs-stack">
+    <a class="cs-card" href="/case-studies/streaming-app-install-campaign">
+      <div><p class="when"><span class="num display">01</span> App Installs, Streaming</p><h2 class="display">Around $0.03 per install during 2026's biggest football tournament</h2><p>Two channels cost far more than expected. We split the budget into three funnels and moved money to channels we trusted. The result was 600K+ installs and 500K+ new subscribers.</p><p class="small muted">2026 · Digital Manager</p><span class="btn">Read the case study</span></div>
+      <dl><div><dt>Cost per install</dt><dd class="display">~$0.03</dd></div><div><dt>App installs</dt><dd class="display">600K+</dd></div><div><dt>New subscribers</dt><dd class="display">500K+</dd></div></dl>
+    </a>
+    <a class="cs-card" href="/case-studies/telecom-roaming-app-campaign">
+      <div><p class="when"><span class="num display">02</span> App Purchases, Telecom</p><h2 class="display">Promoting a telecom service to pilgrims during the Hajj period</h2><p>Older parents used the product, but their adult children often chose it. We planned media around the children and stopped a weak channel early.</p><p class="small muted">2026 · Digital Manager<br/>*Based on internal reporting</p><span class="btn">Read the case study</span></div>
+      <dl><div><dt>Lower cost per purchase</dt><dd class="display">11–13%</dd></div><div><dt>Commercial result*</dt><dd class="display">Above target</dd></div><div><dt>Campaigns we optimised through</dt><dd class="display">Google App</dd></div></dl>
+    </a>
+    <a class="cs-card" href="/case-studies/telecom-festive-awareness-campaign">
+      <div><p class="when"><span class="num display">03</span> Awareness, Telecom</p><h2 class="display">An <span class="nw">award-winning</span> festive campaign, from launch to finish</h2><p>I joined one week before launch with the plan already written. We timed ads to the daily peaks, moved budget to awareness and kept the creative fresh.</p><p class="small muted">2026 · Digital Manager</p><span class="btn">Read the case study</span></div>
+      <dl><div><dt>View-through rate, against a 34.3% telco benchmark</dt><dd class="display">59%</dd></div><div><dt>YouTube Works Awards 2026, The Big Bang category</dt><dd class="display">Winner</dd></div><div><dt>Positive YouTube sentiment, from the comment section</dt><dd class="display">68%</dd></div></dl>
+    </a>
+    <a class="cs-card" href="/case-studies/tiktok-shop-gmv-max">
+      <div><p class="when"><span class="num display">04</span> TikTok Shop, Beauty &amp; Personal Care</p><h2 class="display">TikTok Shop GMV Max: up to 7.0<i>x</i> ROAS against a 4.0<i>x</i> target</h2><p>When the platform automates bidding, the work moves upstream to catalogue quality, product selection and creative supply. The campaign met its target 10 months in a row.</p><p class="small muted">Senior Digital Planner</p><span class="btn">Read the case study</span></div>
+      <dl><div><dt>Best-month ROAS, against a 4.0x target</dt><dd class="display">7.0x</dd></div><div><dt>In a row on target</dt><dd class="display">10 months</dd></div><div><dt>Monthly budget</dt><dd class="display">$6–9K</dd></div></dl>
+    </a>
+    <a class="cs-card" href="/case-studies/cost-per-lead-reduction">
+      <div><p class="when"><span class="num display">05</span> Lead Generation, Beauty &amp; Personal Care</p><h2 class="display">Cost per lead cut from $40 to under $1</h2><p>At $40 a lead, a first-party data strategy is arithmetically impossible. Three changes that built on each other took it below $1. The next year, volume doubled on a budget 38% smaller.</p><p class="small muted">2023 – 2024 · Senior Digital Planner</p><span class="btn">Read the case study</span></div>
+      <dl><div><dt>Lower cost per lead</dt><dd class="display">97%</dd></div><div><dt>Annual leads</dt><dd class="display">670K+</dd></div><div><dt>Marketing spend</dt><dd class="display">−38%</dd></div></dl>
+    </a>
+    <a class="cs-card" href="/case-studies/meta-cpas-shopee-roas">
+      <div><p class="when"><span class="num display">06</span> Meta CPAS, Beauty &amp; Personal Care</p><h2 class="display">Meta CPAS ads that converted on Shopee</h2><p>A brand selling through a marketplace could not see which ads drove which sales. CPAS restored the signal, and the budget then went to people who had bought in the last 60 days.</p><p class="small muted">February – April 2024 · Senior Digital Planner</p><span class="btn">Read the case study</span></div>
+      <dl><div><dt>Return on ad spend</dt><dd class="display">6.18x</dd></div><div><dt>Marketplace sales</dt><dd class="display">41K+</dd></div><div><dt>Cost per acquisition</dt><dd class="display">$0.70</dd></div></dl>
+    </a>
+  </div>
 
-  <!-- CTA -->
-  <section class="pb-20 px-6">
-    <div class="max-w-5xl mx-auto">
-      <div class="rounded-3xl p-10 md:p-16 text-center relative overflow-hidden" style="background-color:#0E1E25;">
-        <div class="blob" style="width:300px; height:300px; top:-100px; left:-60px; background:#00C7B7; opacity:0.4;"></div>
-        <div class="blob" style="width:280px; height:280px; bottom:-120px; right:-50px; background:#FF6B4A; opacity:0.4;"></div>
-        <h2 class="text-4xl md:text-5xl font-black text-white mb-5 leading-tight relative z-10">
-          Let's Work<br><span style="color:#FF6B4A;">Together</span>
-        </h2>
-        <p class="text-white/50 text-lg mb-10 max-w-xl mx-auto relative z-10">
-          I'm a paid media and performance marketing manager moving to Melbourne, Australia, in January 2027. I'm open to part-time remote roles.
-        </p>
-        <div class="flex flex-wrap gap-4 justify-center relative z-10">
-          <a href="mailto:christofer.yusalfino@gmail.com" class="px-6 py-4 rounded-full text-sm font-semibold text-black transition-opacity hover:opacity-80" style="background-color:#FF6B4A;">christofer.yusalfino@gmail.com</a>
-          <a href="https://www.linkedin.com/in/christoferyusalfino" target="_blank" rel="noopener noreferrer" class="px-6 py-4 rounded-full text-sm font-semibold text-white hover:bg-white/20 transition-colors" style="background-color: rgba(255,255,255,0.1);">LinkedIn</a>
+  <section class="timeline" aria-labelledby="tl-title">
+    <h2 id="tl-title" class="h-section display">When each campaign ran</h2>
+    <ol class="tl">
+      <li class="tl-rail" aria-hidden="true" role="presentation"><span class="tl-fill"></span></li>
+      <li class="tl-item"><p class="tl-date display">Jun – Jul 2026</p><a href="/case-studies/streaming-app-install-campaign" class="tl-body"><p class="when">App Installs</p><h3>Around $0.03 per install during 2026's biggest football tournament</h3><p class="muted">About a quarter of the usual cost</p></a></li>
+      <li class="tl-item"><p class="tl-date display">May – Jun 2026</p><a href="/case-studies/telecom-roaming-app-campaign" class="tl-body"><p class="when">App Purchases</p><h3>Promoting a telecom service to pilgrims during the Hajj period</h3><p class="muted">Commercial result above target</p></a></li>
+      <li class="tl-item"><p class="tl-date display">Feb – Mar 2026</p><a href="/case-studies/telecom-festive-awareness-campaign" class="tl-body"><p class="when">Awareness</p><h3>An award-winning festive campaign, from launch to finish</h3><p class="muted">59% view-through rate</p></a></li>
+      <li class="tl-item"><p class="tl-date display">Mar 2024 – Jan 2025</p><a href="/case-studies/tiktok-shop-gmv-max" class="tl-body"><p class="when">TikTok Shop</p><h3>TikTok Shop GMV Max: up to 7.0x ROAS against a 4.0x target</h3><p class="muted">10 months in a row on target</p></a></li>
+      <li class="tl-item"><p class="tl-date display">Jan 2023 – Dec 2024</p><a href="/case-studies/cost-per-lead-reduction" class="tl-body"><p class="when">Lead Generation</p><h3>Cost per lead cut from $40 to under $1</h3><p class="muted">97% lower cost per lead</p></a></li>
+      <li class="tl-item"><p class="tl-date display">Feb – Apr 2024</p><a href="/case-studies/meta-cpas-shopee-roas" class="tl-body"><p class="when">Meta CPAS</p><h3>Meta CPAS ads that converted on Shopee</h3><p class="muted">6.18x return on ad spend</p></a></li>
+    </ol>
+  </section>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="display">Let's work together</h2>
+      <div class="split">
+        <p class="lede">I'm a paid media and performance marketing manager moving to Melbourne, Australia, in January 2027. I'm open to part-time remote roles.</p>
+        <div class="ways">
+          <a href="mailto:christofer.yusalfino@gmail.com"><span>Email</span><span>christofer.yusalfino@gmail.com</span></a>
+          <a href="https://wa.me/6282242509944?text=Hi%20Chris!%20I%20saw%20your%20portfolio%20and%20I%27d%20love%20to%20discuss%20a%20potential%20collaboration" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span>+62 822 4250 9944</span></a>
+          <a href="https://www.linkedin.com/in/christoferyusalfino" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>christoferyusalfino</span></a>
         </div>
       </div>
     </div>
   </section>
-
-  <footer class="py-8 px-6 border-t border-black/10">
-    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4 text-sm text-black/60">
-      <span>© 2026 Christofer Yusalfino. All rights reserved.</span>
-      <span>Last updated 23 December 2026</span>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-end"><span>© 2026 Christofer Yusalfino. All rights reserved.</span><span>Last updated 23 December 2026</span></p>
     </div>
   </footer>
-
+  <script src="/assets/site.js"></script>
   <script>
   (function () {
     var box = document.querySelector('.cs-stack');
@@ -373,7 +184,7 @@
     function setup() {
       on = false;
       box.classList.remove('is-stacked');
-      var small = innerWidth < 768, peek = small ? 6 : 16, top = document.querySelector('body > nav').offsetHeight + (small ? 8 : 20), tallest = 0;
+      var small = innerWidth < 768, peek = small ? 6 : 16, top = document.querySelector('.nav').offsetHeight + (small ? 8 : 20), tallest = 0;
       box.classList.toggle('is-compact', small && !calm.matches);
       cards.forEach(function (c) { tallest = Math.max(tallest, c.offsetHeight); });
       // Keep the plain list when the visitor has motion turned off

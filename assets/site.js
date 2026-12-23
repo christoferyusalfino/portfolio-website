@@ -18,10 +18,12 @@
   function paint() {
     queued = false;
     if (!root.classList.contains('pin')) return;
-    show(scenes, step(hero, scenes.length));
-    var i = step(work, items.length);
-    show(items, i);
-    picks.forEach(function (b, n) { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (hero) {
+      show(scenes, step(hero, scenes.length));
+      var i = step(work, items.length);
+      show(items, i);
+      picks.forEach(function (b, n) { if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }
     titles.forEach(function (t) {
       var p = (innerHeight * 0.95 - t.getBoundingClientRect().top) / (innerHeight * 0.55);
       t.style.setProperty('--fill', Math.max(0, Math.min(1, p)) * 100);
@@ -60,8 +62,10 @@
       pick((to + tabs.length) % tabs.length, true);
     });
   });
-  document.querySelector('.tabs').hidden = false;
-  pick(0);
+  if (tabs.length) {
+    document.querySelector('.tabs').hidden = false;
+    pick(0);
+  }
 
   var menu = document.getElementById('menu'), button = document.getElementById('menu-button');
   function toggle(open) { menu.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open)); }
