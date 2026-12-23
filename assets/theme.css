@@ -34,6 +34,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav-links a:not(.btn) { padding-block: .75rem; font-size: .9375rem; color: var(--muted); text-decoration: none; }
 .nav-links a:not(.btn):hover { color: var(--text); }
 .menu-btn { display: none; }
+.nav-links a { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1099px) { .nav-links { gap: 1.125rem; } .brand { font-size: 1.125rem; } }
 @media (max-width: 399px) { .brand { font-size: 1.25rem; } }
 @media (max-width: 359px) { .brand { font-size: 1rem; gap: .5rem; } }
 @media (max-width: 899px) {
