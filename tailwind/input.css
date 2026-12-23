@@ -6,7 +6,7 @@
 .kpi dd, .kpi dt { margin: 0; }
 .kpi-lead { padding-bottom: 1.5rem; }
 .kpi-lead dt { font-size: 1.125rem; font-weight: 600; }
-.kpi-num { font-size: clamp(4rem, 13vw, 6.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #00786E; margin: 0.25rem 0 0.75rem !important; }
+.kpi-num { white-space: nowrap; font-size: clamp(4rem, 13vw, 6.5rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: #00786E; margin: 0.25rem 0 0.75rem !important; }
 .kpi-note { font-size: 1.125rem; line-height: 1.5; color: rgba(0, 0, 0, 0.7); max-width: 24rem; }
 .kpi-row { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: center; padding: 1rem 0; border-top: 1px solid rgba(14, 30, 37, 0.15); }
 .kpi-row dt { order: 2; font-size: 1rem; line-height: 1.4; color: rgba(0, 0, 0, 0.7); }
