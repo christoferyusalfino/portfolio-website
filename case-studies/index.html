@@ -38,6 +38,10 @@
     .blob { position: absolute; border-radius: 999px; filter: blur(80px); opacity: 0.55; z-index: 0; }
     .hero-dark { background-color: #0E1E25; }
     .cs-card:hover { box-shadow: 0 8px 30px rgba(14,30,37,0.10); transition: box-shadow 0.2s; }
+    /* Card stack: each card sticks, the next one slides over it */
+    .cs-stack.is-stacked > .cs-card { position: sticky; top: calc(var(--stack-top) + var(--i) * var(--stack-peek)); min-height: var(--stack-h); display: flex; flex-direction: column; justify-content: center; background-color: #FFFFFF !important; box-shadow: 0 -6px 24px rgba(14,30,37,0.08); transform: scale(var(--s, 1)); transform-origin: top center; }
+    .cs-stack.is-compact > .cs-card { padding: 22px; }
+    .cs-stack.is-stacked > .cs-card:hover { box-shadow: 0 8px 30px rgba(14,30,37,0.16); }
   </style>
 
   <script type="application/ld+json">
@@ -71,7 +75,7 @@
       },
       {
         "@type": "Article",
-        "headline": "App Campaign Case Study: The User Wasn't the Buyer",
+        "headline": "Hajj Roaming App Campaign Case Study: Telecom Brand",
         "url": "https://www.yusalfino.com/case-studies/telecom-roaming-app-campaign"
       },
       {
@@ -138,7 +142,7 @@
 
   <!-- Cards -->
   <main class="py-20 px-6">
-    <div class="max-w-5xl mx-auto space-y-6">
+    <div class="cs-stack max-w-5xl mx-auto space-y-6">
 
       <!-- CS1 -->
       <a href="/case-studies/meta-cpas-shopee-roas" class="cs-card rounded-2xl p-8 md:p-10 border border-black/10 block" style="background-color: rgba(255,255,255,0.6);">
@@ -244,15 +248,15 @@
           <div class="grid grid-cols-3 md:grid-cols-1 gap-4 md:border-l md:border-black/10 md:pl-8">
             <div>
               <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">Winner</div>
-              <div class="text-xs text-black/60 mt-1">National award</div>
+              <div class="text-xs text-black/60 mt-1">YouTube Works Awards 2026, The Big Bang category</div>
             </div>
             <div>
-              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">7 weeks</div>
-              <div class="text-xs text-black/60 mt-1">Live campaign</div>
+              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">68%</div>
+              <div class="text-xs text-black/60 mt-1">Positive YouTube sentiment, from the comment section</div>
             </div>
             <div>
-              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">2–3×</div>
-              <div class="text-xs text-black/60 mt-1">Reviews a week</div>
+              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">59%</div>
+              <div class="text-xs text-black/60 mt-1">View-through rate, against a 34.3% telco benchmark</div>
             </div>
           </div>
         </div>
@@ -262,25 +266,25 @@
         <div class="grid md:grid-cols-3 gap-8 items-center">
           <div class="md:col-span-2">
             <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Purchases · Telecom</span>
-            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">The user wasn't the buyer: selling roaming to the traveller's children</h2>
+            <h2 class="text-2xl md:text-3xl font-black mt-4 mb-3 leading-tight">Promoting a telecom service to pilgrims during the Hajj period</h2>
             <p class="text-black/60 leading-relaxed mb-4">
               Older parents used the product, but their adult children often chose it. We planned media around the children and stopped a weak channel early.
             </p>
-            <p class="text-xs text-black/60 font-medium mb-4">2026 · Digital Manager</p>
+            <p class="text-xs text-black/60 font-medium mb-4">2026 · Digital Manager<br>*Based on internal reporting</p>
             <span class="text-sm font-semibold" style="color:#00786E;">Read full case study →</span>
           </div>
           <div class="grid grid-cols-3 md:grid-cols-1 gap-4 md:border-l md:border-black/10 md:pl-8">
             <div>
-              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">Met</div>
-              <div class="text-xs text-black/60 mt-1">Commercial goals</div>
+              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">Above target</div>
+              <div class="text-xs text-black/60 mt-1">Commercial result*</div>
             </div>
             <div>
-              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">~1 week</div>
-              <div class="text-xs text-black/60 mt-1">To stop Meta sales</div>
+              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">Google App</div>
+              <div class="text-xs text-black/60 mt-1">Campaigns we optimised through</div>
             </div>
             <div>
-              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">2 tools</div>
-              <div class="text-xs text-black/60 mt-1">To check attribution</div>
+              <div class="text-lg md:text-2xl font-black leading-tight" style="color:#00786E;">11–13%</div>
+              <div class="text-xs text-black/60 mt-1">Lower cost per purchase</div>
             </div>
           </div>
         </div>
@@ -340,9 +344,58 @@
   <footer class="py-8 px-6 border-t border-black/10">
     <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-4 text-sm text-black/60">
       <span>© 2026 Christofer Yusalfino. All rights reserved.</span>
-      <span>Last updated 22 December 2026</span>
+      <span>Last updated 23 December 2026</span>
     </div>
   </footer>
 
+  <script>
+  (function () {
+    var box = document.querySelector('.cs-stack');
+    if (!box) return;
+    var cards = [].slice.call(box.querySelectorAll(':scope > .cs-card'));
+    var calm = matchMedia('(prefers-reduced-motion: reduce)');
+    var on = false, stops = [], step = 1, tick = false, byKey = false;
+
+    function setup() {
+      on = false;
+      box.classList.remove('is-stacked');
+      var small = innerWidth < 768, peek = small ? 6 : 16, top = document.querySelector('body > nav').offsetHeight + (small ? 8 : 20), tallest = 0;
+      box.classList.toggle('is-compact', small && !calm.matches);
+      cards.forEach(function (c) { tallest = Math.max(tallest, c.offsetHeight); });
+      // Keep the plain list when the visitor has motion turned off
+      if (calm.matches) return;
+      // Card taller than the screen: let it scroll until its end is visible, then stick
+      top = Math.min(top, innerHeight - tallest - 12 - peek * (cards.length - 1));
+      box.style.setProperty('--stack-top', top + 'px');
+      box.style.setProperty('--stack-peek', peek + 'px');
+      box.style.setProperty('--stack-h', tallest + 'px');
+      step = tallest + 24;
+      var start = box.getBoundingClientRect().top + scrollY;
+      stops = cards.map(function (c, i) { c.style.setProperty('--i', i); return start + i * step - top - i * peek; });
+      box.classList.add('is-stacked');
+      on = true;
+      draw();
+    }
+    function draw() {
+      tick = false;
+      if (!on) return;
+      cards.forEach(function (c, i) {
+        var covered = 0;
+        for (var j = i + 1; j < cards.length; j++) covered += Math.min(1, Math.max(0, 1 - (stops[j] - scrollY) / step));
+        c.style.setProperty('--s', (1 - covered * 0.02).toFixed(4));
+      });
+    }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', setup);
+    addEventListener('load', setup);
+    calm.addEventListener('change', setup);
+    if (document.fonts) document.fonts.ready.then(setup);
+    // Keyboard users: bring the focused card out from under the stack
+    addEventListener('keydown', function (e) { byKey = e.key === 'Tab'; });
+    addEventListener('pointerdown', function () { byKey = false; });
+    cards.forEach(function (c, i) { c.addEventListener('focus', function () { if (on && byKey) scrollTo({ top: stops[i], behavior: 'instant' }); }); });
+    setup();
+  })();
+  </script>
 </body>
 </html>
