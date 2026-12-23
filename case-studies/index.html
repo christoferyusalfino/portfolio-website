@@ -42,6 +42,20 @@
     .cs-stack.is-stacked > .cs-card { position: sticky; top: calc(var(--stack-top) + var(--i) * var(--stack-peek)); min-height: var(--stack-h); display: flex; flex-direction: column; justify-content: center; background-color: #FFFFFF !important; box-shadow: 0 -6px 24px rgba(14,30,37,0.08); transform: scale(var(--s, 1)); transform-origin: top center; }
     .cs-stack.is-compact > .cs-card { padding: 22px; }
     .cs-stack.is-stacked > .cs-card:hover { box-shadow: 0 8px 30px rgba(14,30,37,0.16); }
+    /* Timeline: the date sticks while its campaign scrolls past, the line fills with the scroll */
+    .tl { position: relative; list-style: none; margin: 0; padding: 0; }
+    .tl-rail { position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; background: rgba(14,30,37,0.12); }
+    .tl-fill { display: block; width: 100%; height: 100%; background: linear-gradient(#00C7B7, #00786E); transform: scaleY(var(--p, 1)); transform-origin: top; }
+    .tl-item { position: relative; padding: 40px 0 0 40px; }
+    .tl-date { position: relative; font-weight: 900; font-size: 24px; line-height: 1.2; color: #0E1E25; margin-bottom: 16px; }
+    .tl-date::before { content: ""; position: absolute; left: -40px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; border: 4px solid #00786E; }
+    .tl-body { display: block; padding: 24px; border: 1px solid rgba(14,30,37,0.12); border-radius: 16px; transition: border-color 0.2s; }
+    .tl-body:hover { border-color: #00786E; }
+    @media (min-width: 768px) {
+      .tl-item { display: grid; grid-template-columns: 260px 1fr; gap: 24px; padding-top: 72px; align-items: start; }
+      .tl-date { position: sticky; top: 110px; font-size: 30px; margin: 0; }
+      .tl-date::before { top: 10px; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -319,6 +333,63 @@
       </a>
 
     </div>
+
+    <!-- Timeline -->
+    <section aria-labelledby="tl-title" class="max-w-5xl mx-auto" style="padding-top:112px;">
+      <p class="text-sm font-semibold uppercase tracking-widest mb-4" style="color:#00786E;">Timeline</p>
+      <h2 id="tl-title" class="text-3xl md:text-4xl font-black mb-6 leading-tight">When each campaign ran</h2>
+      <ol class="tl">
+        <li class="tl-rail" aria-hidden="true" role="presentation"><span class="tl-fill"></span></li>
+        <li class="tl-item">
+          <p class="tl-date">Jan&nbsp;2023 – Dec&nbsp;2024</p>
+          <a href="/case-studies/cost-per-lead-reduction" class="tl-body">
+            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Lead Generation</span>
+            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Cost per lead cut from $40 to under $1</h3>
+            <p class="text-black/60">97% lower cost per lead</p>
+          </a>
+        </li>
+        <li class="tl-item">
+          <p class="tl-date">Feb – Apr&nbsp;2024</p>
+          <a href="/case-studies/meta-cpas-shopee-roas" class="tl-body">
+            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Meta CPAS</span>
+            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Meta CPAS ads that converted on Shopee</h3>
+            <p class="text-black/60">6.18x return on ad spend</p>
+          </a>
+        </li>
+        <li class="tl-item">
+          <p class="tl-date">Mar&nbsp;2024 – Jan&nbsp;2025</p>
+          <a href="/case-studies/tiktok-shop-gmv-max" class="tl-body">
+            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">TikTok Shop</span>
+            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">TikTok Shop GMV Max: up to 7.0x ROAS against a 4.0x target</h3>
+            <p class="text-black/60">10 months in a row on target</p>
+          </a>
+        </li>
+        <li class="tl-item">
+          <p class="tl-date">Feb – Mar&nbsp;2026</p>
+          <a href="/case-studies/telecom-festive-awareness-campaign" class="tl-body">
+            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">Awareness</span>
+            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">An award-winning festive campaign, from launch to finish</h3>
+            <p class="text-black/60">59% view-through rate</p>
+          </a>
+        </li>
+        <li class="tl-item">
+          <p class="tl-date">May – Jun&nbsp;2026</p>
+          <a href="/case-studies/telecom-roaming-app-campaign" class="tl-body">
+            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Purchases</span>
+            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Promoting a telecom service to pilgrims during the Hajj period</h3>
+            <p class="text-black/60">Commercial result above target</p>
+          </a>
+        </li>
+        <li class="tl-item">
+          <p class="tl-date">Jun – Jul&nbsp;2026</p>
+          <a href="/case-studies/streaming-app-install-campaign" class="tl-body">
+            <span class="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-black/5">App Installs</span>
+            <h3 class="text-xl font-black mt-4 mb-2 leading-tight">Around $0.03 per install during 2026's biggest football tournament</h3>
+            <p class="text-black/60">About a quarter of the usual cost</p>
+          </a>
+        </li>
+      </ol>
+    </section>
   </main>
 
   <!-- CTA -->
@@ -395,6 +466,22 @@
     addEventListener('pointerdown', function () { byKey = false; });
     cards.forEach(function (c, i) { c.addEventListener('focus', function () { if (on && byKey) scrollTo({ top: stops[i], behavior: 'instant' }); }); });
     setup();
+  })();
+  </script>
+  <script>
+  (function () {
+    var list = document.querySelector('.tl'), calm = matchMedia('(prefers-reduced-motion: reduce)'), tick = false;
+    if (!list) return;
+    function draw() {
+      tick = false;
+      var b = list.getBoundingClientRect(), p = calm.matches ? 1 : (innerHeight * 0.6 - b.top) / b.height;
+      list.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4));
+    }
+    function ask() { if (!tick) { tick = true; requestAnimationFrame(draw); } }
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    calm.addEventListener('change', ask);
+    draw();
   })();
   </script>
 </body>
