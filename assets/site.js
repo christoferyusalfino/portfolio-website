@@ -6,7 +6,7 @@
   var items = [].slice.call(document.querySelectorAll('.work-item'));
   var picks = [].slice.call(document.querySelectorAll('.work-list button'));
   var titles = [].slice.call(document.querySelectorAll('.chapter-title'));
-  var canPin = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 640px)');
+  var canPin = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 640px), (prefers-reduced-motion: no-preference) and (min-height: 720px)');
 
   function step(el, count) {
     var r = el.getBoundingClientRect();

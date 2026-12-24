@@ -49,7 +49,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Hero: one pinned stage, three scenes. Without .pin the scenes stack. */
 .hero { position: relative; }
 .stage { position: relative; padding-top: calc(var(--nav) + 1.75rem); overflow: hidden; }
-.hero-word { width: 100%; height: auto; }
+.hero-word { width: 100%; height: auto; aspect-ratio: 1000 / 173.8; }
 .portrait { position: relative; width: min(26rem, 72vw); margin: -8vw auto 0; aspect-ratio: 4 / 5; }
 .portrait > * { width: 100%; height: 100%; object-fit: contain; object-position: bottom; -webkit-mask: linear-gradient(#000 74%, transparent), linear-gradient(90deg, transparent, #000 14% 86%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(#000 74%, transparent) intersect, linear-gradient(90deg, transparent, #000 14% 86%, transparent); }
 .scene { padding-block: 2rem; }
@@ -61,19 +61,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .scene-stat span { display: block; margin-top: .5rem; }
 .hero-cue { display: none; }
 .pin .hero { height: 260svh; }
-.pin .stage { position: sticky; top: 0; height: 100svh; }
+.pin .stage { position: sticky; top: 0; height: 100svh; --word: calc((min(100vw, 82rem) - 2 * var(--pad)) * 0.1738); }
 .pin .scene { position: absolute; inset: auto 0 0; padding-bottom: clamp(1.5rem, 5svh, 3.5rem); opacity: 0; visibility: hidden; transform: translateY(.75rem); transition: opacity .3s, transform .3s, visibility 0s .3s; }
 .pin .scene.on { opacity: 1; visibility: visible; transform: none; transition-delay: .1s, .1s, 0s; }
 .scene .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
 .scene-stat { text-align: right; max-width: 15rem; }
 @media (min-width: 900px) {
-  .pin .portrait { position: absolute; bottom: 0; left: 50%; margin: 0; transform: translateX(-50%); width: auto; height: min(74svh, 46vw, 40rem); }
-  .pin .hero-word { height: min(46svh, 27vw); }
-  .pin .scene-text { max-width: clamp(16rem, 26vw, 22rem); }
+  .pin .portrait { position: absolute; bottom: 0; left: 50%; margin: 0; transform: translateX(-50%); width: auto; height: var(--photo); }
+  .pin .stage { --photo: min(82svh, 46vw, 46rem); }
+  /* Hair starts 12% down the photo, so this keeps the word behind the head on tall screens. */
+  .pin .hero-word { margin-top: max(0px, 100svh - .88 * var(--photo) - .6 * var(--word) - var(--nav) - 1.75rem); }
+  .pin .scene-text { max-width: clamp(16rem, 23vw, 19rem); }
 }
 @media (max-width: 899px) {
-  .pin .portrait { position: absolute; left: 50%; margin: 0; transform: translateX(-50%); top: calc(var(--nav) + 13vw); width: auto; height: min(48svh, 100vw); }
-  .hero-word { height: 24vw; }
+  .pin .portrait { position: absolute; left: 50%; margin: 0; transform: translateX(-50%); --photo: min(50svh, 104vw); top: calc(var(--nav) + 1.75rem + .6 * var(--word) - .12 * var(--photo)); width: auto; height: var(--photo); }
   .scene .wrap { flex-direction: column-reverse; align-items: flex-start; gap: .75rem; }
   .scene-stat { display: flex; align-items: center; gap: .75rem; text-align: left; max-width: 20rem; line-height: 1.3; }
   .scene-stat b { font-size: 3rem; }
