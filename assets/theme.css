@@ -166,6 +166,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .facts dd { font-size: clamp(2.75rem, 5vw, 4rem); line-height: .95; }
 .facts div:first-child dd { color: var(--teal); }
 .facts dt { margin-top: .375rem; color: var(--muted); line-height: 1.35; }
+.tab-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: .875rem; max-width: 38rem; margin-bottom: 2rem; }
+.line-plot { position: relative; height: 11rem; border-bottom: 1px solid var(--grey); }
+.line-plot.tall { height: clamp(13rem, 24vw, 19rem); }
+.line-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.line-plot path { fill: none; stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.line-plot .hi { stroke: var(--teal); }
+.line-plot .alt { stroke: var(--muted); }
+.line-plot .ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.line-plot .grid { stroke: var(--line); stroke-width: 1; }
+.line-plot span { position: absolute; left: 0; margin-top: -1.625rem; font-size: .9375rem; font-weight: 600; line-height: 1.3; }
+.line-plot .end { left: auto; right: 0; }
+.axis { display: flex; justify-content: space-between; font-size: .875rem; color: var(--muted); }
 .dots { display: grid; gap: .375rem; max-width: 38rem; }
 .dots li { padding-left: 1.125rem; position: relative; }
 .dots li::before { content: ""; position: absolute; left: 0; top: .7em; width: .5rem; height: 1px; background: currentColor; }
