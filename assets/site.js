@@ -67,6 +67,14 @@
     pick(0);
   }
 
+  // Contact clicks for Google Tag Manager: custom event "contact_click"
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]');
+    if (!a) return;
+    var method = /^mailto:/.test(a.href) ? 'email' : /\/\/wa\.me\//.test(a.href) ? 'whatsapp' : /linkedin\.com\//.test(a.href) ? 'linkedin' : '';
+    if (method) (window.dataLayer = window.dataLayer || []).push({ event: 'contact_click', contact_method: method });
+  });
+
   var menu = document.getElementById('menu'), button = document.getElementById('menu-button');
   function toggle(open) { menu.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open)); }
   button.addEventListener('click', function () { toggle(!menu.classList.contains('open')); });
